@@ -9,8 +9,10 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">
     <link rel="stylesheet" href="StyleLoginPage/main-layout.css">
     <link rel="stylesheet" href="StyleLoginPage/box-styles.css">
+    <link rel="stylesheet" href="StyleLoginPage/box-app-theme.css">
     <link rel="stylesheet" href="StyleLoginPage/auth-dialog.css">
     <link rel="stylesheet" href="StyleLoginPage/task-list.css">
+    <link rel="stylesheet" href="StyleLoginPage/box-demo.css">
 
 
 </head>
@@ -21,12 +23,51 @@
         <h1>WorkTable</h1>
     </div>
 
-    <div class="descricaoPagina">
-        <h1 id="texto-digitado"></h1>
-        <p id="paragrafo1"></p>
-        <p id="paragrafo2"></p>
-        <p id="paragrafo3"></p>
+    <div class="exemplo-box">
+        <div class="demoTarefa" role="img"
+             aria-label="Exemplo de uma caixa de tarefas do WorkTable: a tarefa “Revisar protótipo do app”, com descrição e a participante Ana Silva.">
+
+            <div class="demoTopo" aria-hidden="true">
+                <span class="demoTag">Exemplo</span>
+                <span class="demoContador">1/3</span>
+            </div>
+
+            <p class="demoNomeBox" aria-hidden="true">Tarefa</p>
+
+            <div class="demoItem" aria-hidden="true">
+                <div class="demoItemCabecalho">
+                    <span class="demoCheck">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="3.4" stroke-linecap="round"
+                             stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                    </span>
+
+                    <span class="demoItemTitulo">Revisar protótipo do app</span>
+                    <span class="demoPrazo">Hoje</span>
+                </div>
+
+                <p class="demoDescricao">
+                    Ajustar os estados de foco e o contraste dos botões antes da entrega.
+                </p>
+
+                <div class="demoParticipantes">
+                    <span class="demoAvatar">AS</span>
+                    <span class="demoParticipanteNome">Ana Silva</span>
+                    <span class="demoParticipanteCargo">Designer</span>
+                </div>
+            </div>
+
+            <div class="demoRodape" aria-hidden="true">
+                <span>Adicionar tarefa</span>
+                <span class="demoRodapeMais">+</span>
+            </div>
+        </div>
+
+        <p class="demoLegenda">Organize. Colabore. Realize.</p>
     </div>
+
 
 
     <div class="buttonLogin">
@@ -310,7 +351,7 @@
                            data-form-type="other" data-lpignore="true" data-1p-ignore data-bwignore="true">
                 </label>
 
-                <span class="contadorDeTarefas" title="Tarefas concluídas">2/5</span>
+                <span class="contadorDeTarefas" title="Tarefas concluídas">0</span>
 
                 <button type="button" class="buttonRemoverNewBox" aria-label="Remover BoxTable">
                     <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
@@ -320,7 +361,8 @@
 
             <div class="TituloNovaBoxTarefa">
                 <label class="nomeNovaBoxTarefa"></label>
-                <input type="text" value="Nova Tarefa" class="inputNomeNovaBoxTarefa" autocomplete="off" required>
+                <input type="text" class="inputNomeNovaBoxTarefa" placeholder="Adicionar tarefa"
+                       aria-label="Adicionar tarefa" autocomplete="off" required>
                 <button type="button" class="buttonCreateBox"></button>
             </div>
 
@@ -346,7 +388,6 @@
 <script src="Scripts/task-manager.js"></script>
 <script src="Scripts/box-interactions.js"></script>
 <script src="Scripts/box-factory.js"></script>
-<script src="Scripts/welcome-animation.js"></script>
 <script src="Scripts/auth-dialog.js"></script>
 <script src="Scripts/folder-manager.js"></script>
 
