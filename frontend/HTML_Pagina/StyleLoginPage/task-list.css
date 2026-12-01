@@ -584,3 +584,31 @@
     opacity: 1;
     transform: translateY(0);
 }
+.dicaDesfazer {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #1f2937;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s, transform 0.25s;
+    z-index: 1000;
+}
+
+.dicaDesfazer.visivel {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.dicaDesfazer kbd {
+    background: #374151;
+    border-radius: 4px;
+    padding: 2px 6px;
+    margin: 0 2px;
+    font-family: inherit;
+}

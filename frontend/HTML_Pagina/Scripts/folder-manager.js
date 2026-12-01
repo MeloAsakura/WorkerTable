@@ -711,6 +711,7 @@ function deleteSandBox() {
         const sandBox = e.target.closest('.SandBox')
         if (!sandBox) return
 
+        let ultimoRemovido = sandBox
 
         ladoDir.querySelector('.buttonRemoverSandBox')?.remove()
 
@@ -759,14 +760,53 @@ function deleteSandBox() {
             remove.remove();
 
             if (remover) {
+                ultimoRemovido=sandBox
                 sandBox.remove();
                 pastas.delete(sandBox.id)
-
+                mostrarDica()
             }
         }
+        document.addEventListener('keydown', (e)=>{
+            const ctrlZ = (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.shiftKey;
+            if(!ctrlZ)return;
+
+            ladoDir.append(ultimoRemovido)
+            pastas.set(ultimoRemovido.id,ultimoRemovido)
+
+            if (e.target.matches('input, textarea, [contenteditable="true"]')) return;
+
+            e.preventDefault();
+        });
+
+
         document.addEventListener('mousemove', acompanharMouse);
         document.addEventListener('mouseup', finalizarRemocao);
-
     });
 }
+
+let dicaEl = null;
+let dicaTimeout = null;
+
+function mostrarDica() {
+    if (!dicaEl) {
+        dicaEl = document.createElement('div');
+        dicaEl.classList.add('dicaDesfazer');
+
+        const atalho = navigator.platform.toLowerCase().includes('mac') ? 'Cmd' : 'Ctrl';
+        dicaEl.innerHTML = `Pressione <kbd>${atalho}</kbd>+<kbd>Z</kbd> para desfazer`;
+
+        document.body.appendChild(dicaEl);
+    }
+
+    requestAnimationFrame(() => dicaEl.classList.add('visivel'));
+
+    clearTimeout(dicaTimeout);
+    dicaTimeout = setTimeout(esconderDica, 2500);
+}
+
+function esconderDica() {
+    clearTimeout(dicaTimeout);
+    if (dicaEl) dicaEl.classList.remove('visivel');
+}
+
 deleteSandBox()
