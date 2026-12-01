@@ -29,12 +29,13 @@ function criarBox() {
     }
 
     function setColor(box){
-
         const r = Math.floor(Math.random() * 76) + 180;
         const g = Math.floor(Math.random() * 76) + 180;
         const b = Math.floor(Math.random() * 76) + 180;
 
-        box.style.backgroundColor=`rgb(${r},${g},${b})`
+        // A cor sorteada vira apenas um tom de destaque do cartão (ponto,
+        // brilho e véu no topo), mantendo o fundo branco da vitrine.
+        box.style.setProperty('--cor-tinte', `rgb(${r},${g},${b})`);
     }
     botaoAdd.addEventListener('click', adicionarTarefa);
 

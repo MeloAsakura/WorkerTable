@@ -16,7 +16,7 @@ function criarTarefa(titulo, lista) {
 
     configurarTitulo(elementos, titulo);
     configurarRemocao(elementos);
-    configurarNomeTarefa(elementos)
+    configurarNomeTarefa(elementos);
     configurarConclusao(elementos);
     configurarNotes(elementos);
     configurarDatas(elementos);
@@ -72,12 +72,14 @@ function configurarTitulo(elementos, titulo) {
 function configurarRemocao(elementos) {
     elementos.botaoRemover.addEventListener('click', () => {
         elementos.li.remove();
+        atualizarContadorTarefas(elementos)
     });
 }
 
 // Alterna o estado de conclusão
 function configurarConclusao(elementos) {
     const botao = elementos.botaoConcluido;
+    const li=elementos.li
 
     botao.setAttribute('aria-pressed', 'false');
 
@@ -86,6 +88,7 @@ function configurarConclusao(elementos) {
 
         botao.setAttribute('aria-pressed', String(concluida));
         elementos.li.classList.toggle('tarefaConcluida', concluida);
+        atualizarContadorTarefas(li.parentElement)
     });
 }
 
@@ -863,6 +866,7 @@ document.addEventListener('click', (e) => {
 // Adiciona a tarefa ao final da lista
 function adicionarTarefaNaLista(tarefa, lista) {
     lista.appendChild(tarefa);
+    atualizarContadorTarefas(lista)
 }
 
 /*--------------------Criar nova Box---------------------------*/
@@ -870,6 +874,21 @@ function adicionarTarefaNaLista(tarefa, lista) {
 function adicionarNaBoxOriginal() {
     criarTarefa(nomeTarefa.value, listaTarefa);
     nomeTarefa.value = '';
+}
+
+function atualizarContadorTarefas(lista){
+    const box =lista.closest('.newBoxTable')
+    if(!box) return
+
+    const contador = box.querySelector('.contadorDeTarefas')
+    if(!contador)return
+
+    const tarefas = lista.querySelectorAll('li').length;
+    let concluidas =lista.querySelectorAll('li.tarefaConcluida').length
+
+    if(concluidas ===null) return
+
+    contador.textContent=`${concluidas}/${tarefas}`
 }
 
 

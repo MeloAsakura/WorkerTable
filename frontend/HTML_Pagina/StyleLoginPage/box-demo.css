@@ -1,0 +1,441 @@
+
+
+.exemplo-box {
+    --demo-azul: #2f54b8;
+    --demo-azul-suave: #e8eefc;
+    --demo-texto: #1b2433;
+    --demo-suave: #66718a;
+    --demo-borda: #d9dfec;
+    --demo-campo: #f4f6fb;
+
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    width: min(360px, 100%);
+    margin-block: 1.25rem 0;
+    color: var(--demo-texto);
+    font-family: var(--font-ui, "Space Grotesk", system-ui, sans-serif);
+}
+
+.exemplo-box::before {
+    content: "";
+    position: absolute;
+    inset: 2% -4% -2%;
+    z-index: 0;
+    border-radius: 40px;
+    background: radial-gradient(58% 58% at 50% 52%,
+    rgba(255, 255, 255, .5),
+    rgba(255, 255, 255, 0) 72%);
+    filter: blur(10px);
+    pointer-events: none;
+    animation: demoHalo .9s ease-out .1s both;
+}
+
+/* ==================== Cartão ==================== */
+
+.demoTarefa {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    width: 100%;
+    padding: 15px 15px 14px;
+    border: 1px solid rgba(255, 255, 255, .85);
+    border-radius: 20px;
+    background: #fff;
+    box-shadow:
+            inset 0 1px 0 #fff,
+            0 2px 4px rgba(20, 35, 85, .18),
+            0 22px 44px -16px rgba(13, 28, 70, .62);
+    transform-origin: 50% 100%;
+    animation:
+            demoPop .9s cubic-bezier(.18, .89, .32, 1.12) both,
+            demoFlutuar 6s ease-in-out 1.2s infinite alternate;
+    transition: box-shadow .35s ease;
+}
+
+@media (hover: hover) {
+    .demoTarefa:hover {
+        box-shadow:
+                inset 0 1px 0 #fff,
+                0 4px 8px rgba(20, 35, 85, .2),
+                0 30px 56px -18px rgba(13, 28, 70, .7);
+    }
+}
+
+/* ==================== Cabeçalho ==================== */
+
+.demoTopo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.demoTag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: var(--demo-azul-suave);
+    color: var(--demo-azul);
+    font-size: .62rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.demoTag::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 0 3px rgba(47, 84, 184, .14);
+}
+
+.demoContador {
+    color: var(--demo-suave);
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+    font-size: .68rem;
+    line-height: 1;
+}
+
+.demoNomeBox {
+    margin: -3px 0 0;
+    font-size: 1.22rem;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    line-height: 1.15;
+}
+
+/* ==================== Tarefa ==================== */
+
+.demoItem {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 11px 12px 12px;
+    border: 1px solid var(--demo-borda);
+    border-radius: 14px;
+    background: var(--demo-campo);
+    animation: demoSobe .55s cubic-bezier(.22, 1, .36, 1) .3s both;
+}
+
+.demoItemCabecalho {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.demoCheck {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid var(--demo-azul);
+    background: #fff;
+    color: var(--demo-azul);
+}
+
+.demoCheck svg {
+    width: 10px;
+    height: 10px;
+    pointer-events: none;
+}
+
+.demoItemTitulo {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--demo-texto);
+    font-size: .9rem;
+    font-weight: 600;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.demoPrazo {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px;
+    border: 1px solid var(--demo-borda);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--demo-azul);
+    font-size: .62rem;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.demoPrazo::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #22c55e;
+}
+
+.demoDescricao {
+    margin: 0;
+    color: #4f5a70;
+    font-size: .76rem;
+    line-height: 1.5;
+    animation: demoSurge .45s ease .46s both;
+}
+
+/* ==================== Participante ==================== */
+
+.demoParticipantes {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 7px;
+    max-width: 100%;
+    padding: 4px 10px 4px 4px;
+    border: 1px solid var(--demo-borda);
+    border-radius: 999px;
+    background: #fff;
+    animation: demoSurge .45s ease .58s both;
+}
+
+.demoAvatar {
+    position: relative;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2f54b8, #6a8ef0);
+    color: #fff;
+    font-size: .62rem;
+    font-weight: 700;
+    letter-spacing: .02em;
+    line-height: 1;
+}
+
+.demoAvatar::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: inherit;
+    border: 1.5px solid rgba(47, 84, 184, .55);
+    pointer-events: none;
+    animation: demoPulso 2.8s ease-out 1.4s 2 both;
+}
+
+.demoParticipanteNome {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--demo-texto);
+    font-size: .74rem;
+    font-weight: 600;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.demoParticipanteCargo {
+    padding-left: 7px;
+    border-left: 1px solid var(--demo-borda);
+    color: var(--demo-suave);
+    font-size: .66rem;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+/* ==================== Rodapé ==================== */
+
+.demoRodape {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 4px 4px 13px;
+    border: 1px solid var(--demo-borda);
+    border-radius: 999px;
+    background: var(--demo-campo);
+    color: var(--demo-suave);
+    font-size: .8rem;
+    font-weight: 500;
+    animation: demoSurge .45s ease .66s both;
+}
+
+.demoRodapeMais {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 27px;
+    height: 27px;
+    margin-left: auto;
+    padding-bottom: 2px;
+    border-radius: 50%;
+    background: var(--demo-azul);
+    color: #fff;
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1;
+}
+
+/* ==================== Legenda ==================== */
+
+.demoLegenda {
+    width: fit-content;
+    max-width: 100%;
+    margin: 16px 0 0;
+    padding: 6px 13px;
+    border: 1px solid rgba(255, 255, 255, .22);
+    border-radius: 999px;
+    background: rgba(13, 28, 70, .32);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    color: #fff;
+    font-size: .72rem;
+    font-weight: 500;
+    letter-spacing: .01em;
+    line-height: 1.4;
+    text-align: center;
+    text-shadow: 0 1px 2px rgba(13, 28, 70, .35);
+    animation: demoSurge .6s ease .72s both;
+}
+
+/* ==================== Animações ==================== */
+
+@keyframes demoPop {
+    0% {
+        opacity: 0;
+        scale: .82;
+        filter: blur(8px);
+    }
+    55% {
+        opacity: 1;
+        filter: blur(0);
+    }
+    78% {
+        scale: 1.015;
+    }
+    100% {
+        opacity: 1;
+        scale: 1;
+        filter: blur(0);
+    }
+}
+
+@keyframes demoFlutuar {
+    from {
+        translate: 0 0;
+    }
+    to {
+        translate: 0 -8px;
+    }
+}
+
+@keyframes demoHalo {
+    from {
+        opacity: 0;
+        scale: .92;
+    }
+    to {
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+@keyframes demoSobe {
+    from {
+        opacity: 0;
+        translate: 0 10px;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@keyframes demoSurge {
+    from {
+        opacity: 0;
+        translate: 0 6px;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@keyframes demoPulso {
+    0% {
+        opacity: .7;
+        scale: .92;
+    }
+    70%,
+    100% {
+        opacity: 0;
+        scale: 1.9;
+    }
+}
+
+/* ==================== Responsivo ==================== */
+
+@media (max-width: 400px) {
+    .demoTarefa {
+        gap: 11px;
+        padding: 13px 13px 12px;
+        border-radius: 18px;
+    }
+
+    .demoNomeBox {
+        font-size: 1.1rem;
+    }
+
+    .demoItemTitulo {
+        font-size: .85rem;
+    }
+
+    .demoItem {
+        padding: 10px 10px 11px;
+        border-radius: 12px;
+    }
+}
+
+/* ==================== Movimento reduzido ==================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .exemplo-box::before,
+    .demoTarefa,
+    .demoItem,
+    .demoDescricao,
+    .demoParticipantes,
+    .demoRodape,
+    .demoLegenda,
+    .demoAvatar::after {
+        animation: none !important;
+    }
+
+    .demoTarefa {
+        opacity: 1;
+        scale: 1;
+        translate: none;
+    }
+
+    .demoItem,
+    .demoDescricao,
+    .demoParticipantes,
+    .demoRodape,
+    .demoLegenda {
+        opacity: 1;
+        translate: none;
+    }
+}
