@@ -14,7 +14,7 @@
     box-sizing: border-box;
 
     /* Papelaria, não vidro: uma única cor firme, sem grid de linhas */
-    background: #e8e1cd;
+    background:  #f1f1f1;
     border: 1px solid rgba(0, 0, 0, .18);
     border-radius: 14px;
 
@@ -229,6 +229,7 @@
     flex-wrap: wrap;
     align-items: flex-start;
     gap: 8px;
+    border-radius: 2px;
     height: auto;
     flex: 1 1 auto;
     min-height: 0;
@@ -265,7 +266,7 @@
     background: transparent;
     border: 0;
     border-bottom: 1px dashed rgba(0, 0, 0, .22);
-    border-radius: 0;
+    border-radius: 2px;
 
     color: #202020;
     font-size: .85rem;
@@ -331,10 +332,10 @@
     padding: 8px 10px;
     box-sizing: border-box;
 
-    background: linear-gradient(180deg, #fffdf5, #f1ead6);
+    background: #e7ebf3;
     border: 1px solid rgba(0, 0, 0, .18);
     border-left: 4px solid rgba(0, 0, 0, .08);
-    border-radius: 3px;
+    border-radius: 5px;
 
     box-shadow: 0 2px 0 rgba(0, 0, 0, .10), 0 5px 10px rgba(0, 0, 0, .10);
 
@@ -345,8 +346,8 @@
 }
 
 .botoesMiniatura:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 3px 0 rgba(0, 0, 0, .10), 0 8px 14px rgba(0, 0, 0, .14);
+    transform: translateY(1px);
+    box-shadow: 0 2px 0 rgba(0, 0, 0, .10), 0 8px 14px rgba(0, 0, 0, .14);
 }
 
 /* Ao fechar, a ficha inteira sai junto com a capa */

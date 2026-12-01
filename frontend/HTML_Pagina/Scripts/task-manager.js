@@ -201,8 +201,9 @@ function configurarParticipantes(elementos) {
         const inputParticipantes = inputParticipante()
         const inputEmails = inputEmailParticipante()
         const cont=contadorParticipantes()
+        const botao=buttonConfirmParticipante()
 
-        createDivParticipante.append(inputParticipantes, inputEmails)
+        createDivParticipante.append(inputParticipantes, inputEmails,botao)
         createDivParticipante.classList.add('participantes');
         li.append(createDivParticipante,cont);
 
@@ -244,23 +245,36 @@ function configurarParticipantes(elementos) {
     function contadorParticipantes(){
         const contadorPart = document.createElement('span')
         contadorPart.classList.add('contadorPart')
-        contadorPart.text='1'
+        contadorPart.text='0'
         contadorPart.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <circle cx="12" cy="8" r="4"></circle>
                                 <path d="M4 21a8 8 0 0 1 16 0"></path>
                             </svg>
-       <span class="contadorNum">1</span>`;
+       <span class="contadorNum">0</span>`;
 
         return contadorPart
     }
+
+    function buttonConfirmParticipante(){
+        const botaoAdd= document.createElement('button')
+        botaoAdd.classList.add('btnConfirmParticipante')
+        botaoAdd.type="button"
+
+        return botaoAdd
+
+    }
+
     let cont=0
     buttonParticipantes.addEventListener('click',()=>{
-        let contadorSpan=document.querySelector('.contadorNum')
-        cont++;
-        contadorSpan.textContent=cont;
+        let botao=buttonConfirmParticipante()
 
+        botao.addEventListener('click',()=>{
+            let contadorSpan=document.querySelector('.contadorNum')
+            cont++;
+            contadorSpan.textContent=String(cont);
+        })
     })
-
+    buttonParticipantes.addEventListener('click',divDeParticipantes)
 
 }
 

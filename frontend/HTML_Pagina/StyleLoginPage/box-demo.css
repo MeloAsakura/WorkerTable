@@ -33,6 +33,61 @@
     animation: demoHalo .9s ease-out .1s both;
 }
 
+/* ==================== Chamada ==================== */
+
+.chamada {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    width: min(360px, 100%);
+    text-align: center;
+    animation: demoSurge .6s ease .05s both;
+}
+
+.chamadaSelo {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0;
+    padding: 5px 11px;
+    border: 1px solid rgba(255, 255, 255, .26);
+    border-radius: 999px;
+    background: rgba(13, 28, 70, .26);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    color: #fff;
+    font-size: .62rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    line-height: 1;
+    text-transform: uppercase;
+    text-shadow: 0 1px 2px rgba(13, 28, 70, .3);
+}
+
+.chamadaSelo::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, .18);
+}
+
+.chamadaTitulo {
+    margin: 0;
+    max-width: 300px;
+    color: #fff;
+    font-size: 1.22rem;
+    font-weight: 600;
+    letter-spacing: -.012em;
+    line-height: 1.3;
+    text-align: center;
+    text-wrap: balance;
+    text-shadow: 0 1px 3px rgba(13, 28, 70, .28);
+}
+
 /* ==================== Cartão ==================== */
 
 .demoTarefa {
@@ -295,7 +350,7 @@
     width: fit-content;
     max-width: 100%;
     margin: 16px 0 0;
-    padding: 6px 13px;
+    padding: 8px 16px;
     border: 1px solid rgba(255, 255, 255, .22);
     border-radius: 999px;
     background: rgba(13, 28, 70, .32);
@@ -305,8 +360,9 @@
     font-size: .72rem;
     font-weight: 500;
     letter-spacing: .01em;
-    line-height: 1.4;
+    line-height: 1.45;
     text-align: center;
+    text-wrap: pretty;
     text-shadow: 0 1px 2px rgba(13, 28, 70, .35);
     animation: demoSurge .6s ease .72s both;
 }
@@ -408,12 +464,42 @@
         padding: 10px 10px 11px;
         border-radius: 12px;
     }
+
+    .chamadaTitulo {
+        font-size: 1.08rem;
+    }
+}
+
+/* Mantém a chamada, o cartão e o login visíveis em telas baixas */
+@media (max-height: 840px) {
+    .logoNome {
+        top: 3rem;
+    }
+
+    .exemplo-box {
+        margin-block: .75rem 0;
+    }
+
+    .chamadaSelo {
+        display: none;
+    }
+
+    .chamadaTitulo {
+        font-size: 1.02rem;
+    }
+}
+
+@media (max-height: 620px) {
+    .logoNome {
+        display: none;
+    }
 }
 
 /* ==================== Movimento reduzido ==================== */
 
 @media (prefers-reduced-motion: reduce) {
     .exemplo-box::before,
+    .chamada,
     .demoTarefa,
     .demoItem,
     .demoDescricao,
