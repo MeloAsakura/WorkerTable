@@ -1035,6 +1035,27 @@
     box-shadow: 0 0 0 3px rgba(47, 84, 184, .14);
 }
 
+.newBoxTable.apresentacaoParticipante {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--demo-texto);
+    font-size: .74rem;
+    font-weight: 600;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.newBoxTable.apresentacaoParticipante {
+    padding-left: 7px;
+    border-left: 1px solid var(--demo-borda);
+    color: var(--demo-suave);
+    font-size: .66rem;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+
 /*==================== Atributo hidden ====================*/
 .newBoxTable [hidden] {
     display: none;

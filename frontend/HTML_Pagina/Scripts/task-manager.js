@@ -46,7 +46,7 @@ function obterElementosTarefa(li) {
         inputNotes: li.querySelector('.inputDescricao'),
         resumoNotes: li.querySelector('.descricaoHidden'),
 
-        buttonParticipantes:li.querySelector('.buttonParticipantes'),
+        buttonParticipantes: li.querySelector('.buttonParticipantes'),
 
         buttonTimer: li.querySelector('.buttonTimer'),
         tipoTimer: li.querySelector('.tipoTimer'),
@@ -79,7 +79,7 @@ function configurarRemocao(elementos) {
 // Alterna o estado de conclusão
 function configurarConclusao(elementos) {
     const botao = elementos.botaoConcluido;
-    const li=elementos.li
+    const li = elementos.li
 
     botao.setAttribute('aria-pressed', 'false');
 
@@ -189,24 +189,51 @@ function atualizarResumoDatas(elementos) {
     resumoDatas.textContent = `Início: ${inicio || 'Não definido'} | Fim: ${fim || 'Não definido'}`;
     resumoDatas.hidden = false;
 }
-//============================PARTICIPANTES=================//
 
+//============================PARTICIPANTES=================//
 function configurarParticipantes(elementos) {
-    const {buttonParticipantes,li} = elementos
+    const {buttonParticipantes, li} = elementos
 
     function divDeParticipantes() {
-        if (li.querySelector('.participantes')) return;
+        const p = li.querySelector('.participantes');
+
+        if (p) {
+            p.hidden = !p.hidden;
+            return;
+        }
 
         const createDivParticipante = document.createElement('div')
         const inputParticipantes = inputParticipante()
         const inputEmails = inputEmailParticipante()
-        const cont=contadorParticipantes()
-        const botao=buttonConfirmParticipante()
+        const cont = contadorParticipantes()
+        const botao = buttonConfirmParticipante()
 
-        createDivParticipante.append(inputParticipantes, inputEmails,botao)
+        createDivParticipante.append(inputParticipantes, inputEmails, botao)
         createDivParticipante.classList.add('participantes');
-        li.append(createDivParticipante,cont);
+        li.append(createDivParticipante, cont);
 
+        function adicionarParticipante() {
+
+            const contNum = cont.querySelector('.contadorNum')
+            li.append(divPartipante(inputParticipantes, inputEmails))
+
+            contNum.textContent = Number(contNum.textContent) + 1
+            cont.hidden = false
+
+            inputParticipantes.value = ''
+            inputEmails.value = ''
+            inputParticipantes.focus()
+        }
+
+        botao.addEventListener('click',adicionarParticipante);
+        [inputParticipantes, inputEmails].forEach(input => {
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault()
+                    adicionarParticipante()
+                }
+            })
+        })
     }
 
     function impedirAutofill(input) {
@@ -229,7 +256,7 @@ function configurarParticipantes(elementos) {
         return inputParticipantes
     }
 
-    function inputEmailParticipante(){
+    function inputEmailParticipante() {
         const inputEmailParticantes = document.createElement('input');
         inputEmailParticantes.classList.add('inputEmailParticipante');
         inputEmailParticantes.type = 'email';
@@ -242,40 +269,38 @@ function configurarParticipantes(elementos) {
         return inputEmailParticantes;
     }
 
-    function contadorParticipantes(){
+    function contadorParticipantes() {
         const contadorPart = document.createElement('span')
         contadorPart.classList.add('contadorPart')
-        contadorPart.text='0'
-        contadorPart.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        contadorPart.text = '0'
+        contadorPart.hidden = true
+        contadorPart.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <circle cx="12" cy="8" r="4"></circle>
                                 <path d="M4 21a8 8 0 0 1 16 0"></path>
                             </svg>
        <span class="contadorNum">0</span>`;
-
         return contadorPart
     }
 
-    function buttonConfirmParticipante(){
-        const botaoAdd= document.createElement('button')
+    function buttonConfirmParticipante() {
+        const botaoAdd = document.createElement('button')
         botaoAdd.classList.add('btnConfirmParticipante')
-        botaoAdd.type="button"
+        botaoAdd.type = "button"
 
         return botaoAdd
-
     }
 
-    let cont=0
-    buttonParticipantes.addEventListener('click',()=>{
-        let botao=buttonConfirmParticipante()
+    function divPartipante(nome, email) {
+        const apresentacaoParticipante = document.createElement('div')
+        apresentacaoParticipante.classList.add('apresentacaoParticipante')
 
-        botao.addEventListener('click',()=>{
-            let contadorSpan=document.querySelector('.contadorNum')
-            cont++;
-            contadorSpan.textContent=String(cont);
-        })
+        apresentacaoParticipante.textContent = `${nome.value}-${email.value}`
+        return apresentacaoParticipante;
+    }
+
+    buttonParticipantes.addEventListener('click', () => {
+        divDeParticipantes()
     })
-    buttonParticipantes.addEventListener('click',divDeParticipantes)
-
 }
 
 
@@ -297,7 +322,7 @@ function fecharTimer({tipoTimer}) {
     tipoTimer.classList.remove('aberto', 'expandido');
 }
 
-function resetarTela({opcaoPomodoro, timerHora, tipoTimer,horario}) {
+function resetarTela({opcaoPomodoro, timerHora, tipoTimer, horario}) {
     opcaoPomodoro.hidden = false;
     timerHora.hidden = false;
     horario.hidden = true;
@@ -307,17 +332,17 @@ function resetarTela({opcaoPomodoro, timerHora, tipoTimer,horario}) {
 }
 
 function opcaoDeTimer(elementos) {
-    const {opcaoPomodoro, timerHora, tipoTimer,horario} = elementos;
+    const {opcaoPomodoro, timerHora, tipoTimer, horario} = elementos;
 
     opcaoPomodoro.addEventListener('click', () => {
         opcaoPomodoro.hidden = true;
         timerHora.hidden = true;
         tipoTimer.classList.add('expandido');
     });
-    timerHora.addEventListener('click',()=>{
-        opcaoPomodoro.hidden=true
-        timerHora.hidden=true
-        horario.hidden=false
+    timerHora.addEventListener('click', () => {
+        opcaoPomodoro.hidden = true
+        timerHora.hidden = true
+        horario.hidden = false
         horario.setAttribute('aria-expanded', 'true');
         tipoTimer.classList.add('expandido')
     })
@@ -374,6 +399,7 @@ function criarPomodoro(elementos) {
         contador(pomodoro)
     })
 }
+
 function contador(elemento) {
 
     // =====================================================================
@@ -465,7 +491,7 @@ function contador(elemento) {
     let listenerDblclickAdicionado = false
     let emPausa = false
 
-    const TEMPO_PAUSA = 5*60
+    const TEMPO_PAUSA = 5 * 60
     let tempoFoco = tempoInicial
 
     function atualizarBotaoTimer() {
@@ -580,8 +606,10 @@ function contador(elemento) {
         intervalo = null
         atualizarMiniatura()
     }
-    let q= 0
-    const PAUSA_LONGA=900
+
+    let q = 0
+    const PAUSA_LONGA = 900
+
     function finalizar() {
         clearInterval(intervalo)
         intervalo = null
@@ -612,6 +640,7 @@ function contador(elemento) {
         alertaTerminado()
         somConcluido()
     }
+
 // =====================================================================
 // EDIÇÃO DO TEMPO (duplo clique no relógio)
 // =====================================================================
@@ -657,6 +686,7 @@ function contador(elemento) {
 
                 divInput.value = formatar(min * 60 + seg)
             }
+
             function encerrarEdicao(salvar) {
                 if (encerrado) return
                 encerrado = true
@@ -677,6 +707,7 @@ function contador(elemento) {
                 atualizarAnel()
                 atualizarMiniatura()
             }
+
             divInput.addEventListener('blur', () => {
                 completarValor()
                 encerrarEdicao(true)
@@ -740,64 +771,61 @@ function contador(elemento) {
     }
 }
 
-function criarHora(elementos){
-    const{horario,tipoTimer, titulo} = elementos
+function criarHora(elementos) {
+    const {horario, tipoTimer, titulo} = elementos
 
     const inicio = horario.querySelector('.inputHoraInicio')
     const fim = horario.querySelector('.inputHoraFim')
-    if(!inicio || !fim) return
+    if (!inicio || !fim) return
 
     const buttonAddHora = document.createElement('button')
-    buttonAddHora.type='button'
-    buttonAddHora.textContent='✓'
+    buttonAddHora.type = 'button'
+    buttonAddHora.textContent = '✓'
     buttonAddHora.classList.add('buttonAddHora')
     horario.append(buttonAddHora)
 
     const span = document.createElement('span')
     span.classList.add('spanHoras')
-    titulo.insertAdjacentElement('afterend',span)
+    titulo.insertAdjacentElement('afterend', span)
 
-    function horaParaMinutos(valor){
-        if(!valor) return null
+    function horaParaMinutos(valor) {
+        if (!valor) return null
 
         const [h, m] = valor.split(':').map(Number)
         return h * 60 + m
     }
 
-    function minutosParaHora(valor){
+    function minutosParaHora(valor) {
         const h = Math.floor(valor / 60)
         const m = valor % 60
         return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`
     }
 
 
-
-    function validarHora(){
+    function validarHora() {
 
         let valorInicio = horaParaMinutos(inicio.value)
         let valorFim = horaParaMinutos(fim.value)
 
-        if(valorInicio === null || valorFim === null) return null
+        if (valorInicio === null || valorFim === null) return null
 
-        if(valorFim < valorInicio){
+        if (valorFim < valorInicio) {
             [valorInicio, valorFim] = [valorFim, valorInicio]
         }
         return {
-            i:minutosParaHora(valorInicio),
-            f:minutosParaHora(valorFim),
+            i: minutosParaHora(valorInicio),
+            f: minutosParaHora(valorFim),
         }
     }
 
-    function attTextoHora(){
+    function attTextoHora() {
         const hora = validarHora()
-        span.textContent = hora?`${hora.i} - ${hora.f}` :""
+        span.textContent = hora ? `${hora.i} - ${hora.f}` : ""
     }
-    buttonAddHora.addEventListener('click',attTextoHora)
-    if(tipoTimer.classList.contains('aberto'))attTextoHora()
+
+    buttonAddHora.addEventListener('click', attTextoHora)
+    if (tipoTimer.classList.contains('aberto')) attTextoHora()
 }
-
-
-
 
 
 //========================================================================================//
@@ -876,7 +904,6 @@ document.addEventListener('click', (e) => {
 });
 
 
-
 // Adiciona a tarefa ao final da lista
 function adicionarTarefaNaLista(tarefa, lista) {
     lista.appendChild(tarefa);
@@ -890,19 +917,19 @@ function adicionarNaBoxOriginal() {
     nomeTarefa.value = '';
 }
 
-function atualizarContadorTarefas(lista){
-    const box =lista.closest('.newBoxTable')
-    if(!box) return
+function atualizarContadorTarefas(lista) {
+    const box = lista.closest('.newBoxTable')
+    if (!box) return
 
     const contador = box.querySelector('.contadorDeTarefas')
-    if(!contador)return
+    if (!contador) return
 
     const tarefas = lista.querySelectorAll('li').length;
-    let concluidas =lista.querySelectorAll('li.tarefaConcluida').length
+    let concluidas = lista.querySelectorAll('li.tarefaConcluida').length
 
-    if(concluidas ===null) return
+    if (concluidas === null) return
 
-    contador.textContent=`${concluidas}/${tarefas}`
+    contador.textContent = `${concluidas}/${tarefas}`
 }
 
 
