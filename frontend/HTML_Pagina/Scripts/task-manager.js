@@ -266,11 +266,10 @@ function configuracaoPainelParticipantes({buttonParticipantes,li}) {
             if (!nome) return inputNome.focus()
             if (!email) return inputEmail.focus()
 
-
             participantes.push({nome, email})
             ulDeParticipantes.append(listaDeParticipantes({nome, email}))
-            contador.querySelector('.contadorNum').textContent = participantes.length;
-            contador.hidden = 'false'
+            contador.querySelector('.contadorNum').textContent = String(participantes.length);
+            contador.hidden = true
         }
         btnAdd.addEventListener('click',adicionar)
         for(const input of [inputNome,inputEmail]){
