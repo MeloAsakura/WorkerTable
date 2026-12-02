@@ -21,7 +21,7 @@ function criarTarefa(titulo, lista) {
     configurarNotes(elementos);
     configurarDatas(elementos);
     configurarOpcoes(elementos);
-    configurarParticipantes(elementos);
+    configuracaoPainelParticipantes(elementos)
     configuracaoBotaoTimer(elementos);
     opcaoDeTimer(elementos);
     criarPomodoro(elementos)
@@ -58,7 +58,7 @@ function obterElementosTarefa(li) {
         dataInicio: li.querySelector('.dataInicio'),
         dataFim: li.querySelector('.dataFim'),
         resumoDatas: li.querySelector('.textoHidden'),
-        horario: li.querySelector('.horario')
+        horario: li.querySelector('.horario'),
 
     };
 }
@@ -191,118 +191,107 @@ function atualizarResumoDatas(elementos) {
 }
 
 //============================PARTICIPANTES=================//
-function configurarParticipantes(elementos) {
-    const {buttonParticipantes, li} = elementos
-
-    function divDeParticipantes() {
-        const p = li.querySelector('.participantes');
-
-        if (p) {
-            p.hidden = !p.hidden;
-            return;
-        }
-
-        const createDivParticipante = document.createElement('div')
-        const inputParticipantes = inputParticipante()
-        const inputEmails = inputEmailParticipante()
-        const cont = contadorParticipantes()
-        const botao = buttonConfirmParticipante()
-
-        createDivParticipante.append(inputParticipantes, inputEmails, botao)
-        createDivParticipante.classList.add('participantes');
-        li.append(createDivParticipante, cont);
-
-        function adicionarParticipante() {
-
-            const contNum = cont.querySelector('.contadorNum')
-            li.append(divPartipante(inputParticipantes, inputEmails))
-
-            contNum.textContent = Number(contNum.textContent) + 1
-            cont.hidden = false
-
-            inputParticipantes.value = ''
-            inputEmails.value = ''
-            inputParticipantes.focus()
-        }
-
-        botao.addEventListener('click',adicionarParticipante);
-        [inputParticipantes, inputEmails].forEach(input => {
-            input.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') {
-                    e.preventDefault()
-                    adicionarParticipante()
-                }
-            })
-        })
-    }
-
-    function impedirAutofill(input) {
-        input.autocomplete = 'new-password';
-        input.setAttribute('data-form-type', 'other');
-        input.setAttribute('data-lpignore', 'true');
-        input.setAttribute('data-1p-ignore', '');
-        input.setAttribute('data-bwignore', 'true');
-    }
-
-    function inputParticipante() {
-        const inputParticipantes = document.createElement('input');
-        inputParticipantes.classList.add('inputParticipantes');
-        inputParticipantes.type = 'text';
-        inputParticipantes.name = 'participante-nome';
-        inputParticipantes.placeholder = 'Nome do participante';
-        inputParticipantes.setAttribute('aria-label', 'Nome do participante');
-        impedirAutofill(inputParticipantes);
-
-        return inputParticipantes
-    }
-
-    function inputEmailParticipante() {
-        const inputEmailParticantes = document.createElement('input');
-        inputEmailParticantes.classList.add('inputEmailParticipante');
-        inputEmailParticantes.type = 'email';
-        inputEmailParticantes.name = 'participante-email';
-        inputEmailParticantes.required = true;
-        inputEmailParticantes.placeholder = 'Email do participante';
-        inputEmailParticantes.setAttribute('aria-label', 'Email do participante');
-        impedirAutofill(inputEmailParticantes);
-
-        return inputEmailParticantes;
-    }
-
-    function contadorParticipantes() {
-        const contadorPart = document.createElement('span')
-        contadorPart.classList.add('contadorPart')
-        contadorPart.text = '0'
-        contadorPart.hidden = true
-        contadorPart.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <circle cx="12" cy="8" r="4"></circle>
-                                <path d="M4 21a8 8 0 0 1 16 0"></path>
-                            </svg>
-       <span class="contadorNum">0</span>`;
-        return contadorPart
-    }
-
-    function buttonConfirmParticipante() {
-        const botaoAdd = document.createElement('button')
-        botaoAdd.classList.add('btnConfirmParticipante')
-        botaoAdd.type = "button"
-
-        return botaoAdd
-    }
-
-    function divPartipante(nome, email) {
-        const apresentacaoParticipante = document.createElement('div')
-        apresentacaoParticipante.classList.add('apresentacaoParticipante')
-
-        apresentacaoParticipante.textContent = `${nome.value}-${email.value}`
-        return apresentacaoParticipante;
-    }
-
-    buttonParticipantes.addEventListener('click', () => {
-        divDeParticipantes()
-    })
+function inputParticipantes({type, classname, name, placeholder, required = false}) {
+    const input = document.createElement('input')
+    input.type = type
+    input.className = classname
+    input.name = name
+    input.required = required
+    input.placeholder = placeholder
+    input.autocomplete = 'off'
+    return input
 }
 
+function botaoAdicionar() {
+    const botao = document.createElement('button')
+    botao.classList.add('botaoAdicionarParticipante')
+    botao.type = 'button'
+    botao.setAttribute('aria-label', 'Adicionar participante');
+    return botao
+}
+
+function contadorParticipantes() {
+    const contador = document.createElement('div')
+    contador.classList.add('contadorPart')
+    contador.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="8" r="4"></circle>
+    <path d="M4 21a8 8 0 0 1 16 0"></path>
+</svg>
+ <span class="contadorNum">0</span>`;
+    contador.setAttribute('aria-label', 'Contador de Participantes')
+    return contador;
+}
+function listaDeParticipantes({nome,email}){
+    const li = document.createElement('li')
+    li.classList.add('listaDeParticipantes')
+    li.textContent=`${nome} - ${email}`
+    return li
+}
+function configuracaoPainelParticipantes({buttonParticipantes,li}) {
+    let participantes = []
+    let painelCriado = null
+
+    function criarPainel() {
+        const inputNome = inputParticipantes({
+            type: 'text',
+            classname: 'inputNomeParticipantes',
+            name: 'nomeParticipante',
+            placeholder: 'Nome do participante',
+            required: true
+        })
+        const inputEmail = inputParticipantes({
+            type: 'email',
+            classname: 'inputEmailParticipantes',
+            name: 'emailParticipante',
+            placeholder: 'Email do participante',
+            required: true
+        })
+        const btnAdd = botaoAdicionar()
+        const ulDeParticipantes = document.createElement('ul');
+        ulDeParticipantes.className = 'ulDeParticipantes'
+        const contador =contadorParticipantes()
+
+        const painel = document.createElement('div')
+        painel.className = 'divParticipantes'
+        painel.append(inputNome, inputEmail, btnAdd);
+        painel.style.width = '50px'
+        painel.style.height = '50px'
+        painel.style.background = 'black'
+
+        function adicionar() {
+
+            const nome = inputNome.value.trim()
+            const email = inputEmail.value.trim()
+
+            if (!nome) return inputNome.focus()
+            if (!email) return inputEmail.focus()
+
+
+            participantes.push({nome, email})
+            ulDeParticipantes.append(listaDeParticipantes({nome, email}))
+            contador.querySelector('.contadorNum').textContent = participantes.length;
+            contador.hidden = 'false'
+        }
+        btnAdd.addEventListener('click',adicionar)
+        for(const input of [inputNome,inputEmail]){
+            input.addEventListener('keydown',(e)=>{
+                if(e.key==='Enter'){
+                    adicionar()
+                }
+            })
+        }
+
+        li.append(painel,ulDeParticipantes,contador)
+        return painel;
+    }
+    buttonParticipantes.addEventListener('click',()=>{
+        if(painelCriado){
+            painelCriado.hidden=!painelCriado.hidden
+        }else{
+            painelCriado=criarPainel()
+        }
+    })
+}
 
 //============================TIMER=========================//
 function configuracaoBotaoTimer(elementos) {
