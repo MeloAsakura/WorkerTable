@@ -225,7 +225,30 @@ function contadorParticipantes() {
 function listaDeParticipantes({nome,email}){
     const li = document.createElement('li')
     li.classList.add('listaDeParticipantes')
-    li.textContent=`${nome} - ${email}`
+
+    const nomeNegrito= document.createElement('strong')
+    nomeNegrito.className = 'nomeParticipante'
+    nomeNegrito.textContent=nome
+    let inicial=nomeNegrito.textContent.toUpperCase()
+        .split(' ')
+        .map(p=>p.charAt(0))
+        .join('')
+
+    const separador = document.createElement('span')
+    separador.className = 'separadorParticipante'
+    separador.setAttribute('aria-hidden', 'true')
+    separador.textContent = '|'
+
+    const emailTexto = document.createElement('span')
+    emailTexto.className = 'emailParticipante'
+    emailTexto.textContent = email
+
+    const spanInicialNome = document.createElement('span')
+    spanInicialNome.className = 'spanInicialNome'
+    spanInicialNome.setAttribute('aria-hidden','true')
+    spanInicialNome.textContent = inicial
+
+    li.append(spanInicialNome, nomeNegrito, separador, emailTexto);
     return li
 }
 function configuracaoPainelParticipantes({buttonParticipantes,li}) {

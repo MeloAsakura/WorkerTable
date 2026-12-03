@@ -1,36 +1,98 @@
-/*==================== Box ====================*/
+/*=====================================================================
+  Estilos do box (/newBoxTable)
+  ----------------------------------------------------------------------
+  Organização:
+    1. Estrutura e variáveis
+    2. Cabeçalho
+    3. Campo de criação de tarefa
+    4. Lista de tarefas
+    5. Tarefa: linha superior, título e menu de ações
+    6. Timer / Pomodoro
+    7. Datas e descrição
+    8. Participantes
+    9. Tarefa concluída e resumos
+   10. Anotações, guia e efeitos
+   11. Utilitários e movimento reduzido
+=====================================================================*/
+
+/*==================== 1. Estrutura e variáveis ====================*/
 
 .newBoxTable {
     --cor-primaria: #2f54b8;
     --cor-primaria-suave: #e8eefc;
+    --cor-tinte: #e8eefc;
     --cor-texto: #1b2433;
-    --cor-texto-suave: #8a94a8;
+    --cor-texto-suave: #66718a;
     --cor-borda: #d9dfec;
     --cor-campo: #f4f6fb;
     --cor-perigo: #ff6b6b;
 
+    --box-raio: 20px;
+    --box-sombra:
+            inset 0 1px 0 #fff,
+            0 2px 4px rgba(20, 35, 85, .18),
+            0 22px 44px -16px rgba(13, 28, 70, .62);
+
+    /* Posicionamento e layout */
     position: absolute;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
     height: 400px;
     container-type: inline-size;
-}
 
+    /* Superfície */
+    padding: 16px;
+    border: 1px solid rgba(255, 255, 255, .85);
+    border-radius: var(--box-raio);
+    background-color: #fff;
+    background-image: linear-gradient(
+            180deg,
+            color-mix(in srgb, var(--cor-tinte) 12%, #fff) 0,
+            #fff 130px
+    );
+    box-shadow: var(--box-sombra);
+
+    /* Entrada do box */
+    transform-origin: 50% 100%;
+    animation: boxPop .9s cubic-bezier(.18, .89, .32, 1.12) both;
+    transition: box-shadow .35s ease, transform .2s ease;
+}
 
 .newBoxTable input {
     user-select: text;
 }
 
-/*==================== TÃ­tulo do box ====================*/
+@media (hover: hover) {
+    .newBoxTable:hover {
+        box-shadow:
+                inset 0 1px 0 #fff,
+                0 4px 8px rgba(20, 35, 85, .2),
+                0 28px 52px -18px rgba(13, 28, 70, .68);
+    }
+}
+
+/*==================== 2. Cabeçalho ====================*/
 
 .newBoxTable .tituloNovaBox {
     flex: none;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 9px;
     min-width: 0;
-    margin-bottom: 18px;
+    margin-bottom: 13px;
+}
+
+/* Ponto colorido: substitui a etiqueta "Exemplo" da vitrine, mantendo a
+   identidade de cor que cada box já recebia. */
+.newBoxTable .tituloNovaBox::before {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--cor-tinte) 52%, var(--cor-primaria));
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--cor-tinte) 26%, transparent);
 }
 
 .newBoxTable .boxNewNome {
@@ -44,30 +106,36 @@
     width: auto;
     min-width: 0;
     margin-left: 0;
-    padding: 6px 10px;
+    padding: 4px 8px;
     border: none;
-    border-radius: 10px;
+    border-radius: 8px;
     outline: none;
     background: transparent;
     color: var(--cor-texto);
-    font-size: 1.15rem;
+    font-size: 1.22rem;
     font-weight: 700;
     line-height: 1.2;
-    letter-spacing: -.01em;
+    letter-spacing: -.02em;
     text-align: left;
     text-overflow: ellipsis;
     transform: none;
     box-sizing: border-box;
-    transition: background-color 0.2s ease;
+    transition: background-color .2s ease, box-shadow .2s ease;
 }
+
 .newBoxTable .inputDoTituloNovaBox:hover {
-    background: rgba(230, 230, 230, 0.95);
+    background: rgba(27, 36, 51, .05);
+}
+
+.newBoxTable .inputDoTituloNovaBox:focus {
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(47, 84, 184, .14);
 }
 
 .newBoxTable.comGuia .tituloNovaBox {
     width: 50%;
     box-sizing: border-box;
-    transition: max-width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: max-width .45s cubic-bezier(.22, 1, .36, 1);
 }
 
 .newBoxTable.comGuia .inputDoTituloNovaBox {
@@ -79,80 +147,86 @@
 }
 
 .newBoxTable .contadorDeTarefas {
-    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
     display: flex;
     align-items: center;
     flex: none;
-    font-size: 0.65rem;
+    color: var(--cor-texto-suave);
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+    font-size: .68rem;
+    line-height: 1;
     white-space: nowrap;
 }
 
-/*==================== BotÃ£o de remover o box ====================*/
-
-.buttonRemoverNewBox {
+.newBoxTable .buttonRemoverNewBox {
     flex: none;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 25px;
-    height: 25px;
+    width: 27px;
+    height: 27px;
     margin: 0;
+    padding: 0;
     border: none;
-    border-radius:10px;
+    border-radius: 50%;
     background: transparent;
+    color: var(--cor-texto-suave);
     cursor: pointer;
-    transition: background-color .2s ease-in-out;
+    transition: background-color .15s ease, color .15s ease;
 }
 
-.buttonRemoverNewBox:hover {
-    background: rgba(226, 100, 90, 0.35);
-    fill:#ffffff
+.newBoxTable .buttonRemoverNewBox:hover {
+    background: rgba(255, 107, 107, .12);
+    color: var(--cor-perigo);
+    fill: #fff;
 }
 
-.buttonRemoverNewBox svg {
+.newBoxTable .buttonRemoverNewBox svg {
     pointer-events: none;
-    align-items: center;
 }
 
-/*==================== Campo para criar tarefa ====================*/
+/*==================== 3. Campo de criação de tarefa ====================*/
 
+/* O campo de criação fica no rodapé do cartão. Usar `order` em vez de
+   `position/width` evita a sobreposição com a lista e mantém o alinhamento
+   com o conteúdo do cartão. */
 .newBoxTable .TituloNovaBoxTarefa {
     flex: none;
     display: flex;
-    position: absolute;
+    position: static;
+    order: 3;
     align-items: center;
-    bottom: 20px;
-    left: 5px;
     gap: 8px;
     min-width: 0;
     width: 50%;
-    padding: 4px 4px 4px 16px;
-    border: 1px solid var(--cor-texto-suave);
+    margin-top: 10px;
+    padding: 4px 4px 4px 14px;
+    border: 1px solid var(--cor-borda);
     border-radius: 999px;
     background: var(--cor-campo);
     transition: border-color .15s ease, background-color .15s ease;
 }
 
 .newBoxTable .TituloNovaBoxTarefa:hover {
-    border-color: transparent;
+    border-color: rgba(47, 84, 184, .35);
+    background: #fff;
 }
 
 .newBoxTable .TituloNovaBoxTarefa:focus-within {
     background: #fff;
-    border-color: transparent;
+    border-color: var(--cor-primaria);
+    box-shadow: 0 0 0 3px rgba(47, 84, 184, .14);
 }
 
 .newBoxTable .inputNomeNovaBoxTarefa {
     flex: 1;
     min-width: 0;
     padding: 8px 0;
-    border: 0;
+    border: none;
     outline: 0;
     background: transparent;
-    border: none;
     color: var(--cor-texto);
     font: inherit;
-    font-size: .95rem;
+    font-size: .88rem;
     font-weight: 500;
 }
 
@@ -170,8 +244,8 @@
 .newBoxTable .buttonCreateBox {
     position: relative;
     flex: none;
-    width: 34px;
-    height: 34px;
+    width: 30px;
+    height: 30px;
     padding: 0;
     border: 0;
     border-radius: 50%;
@@ -192,13 +266,13 @@
 }
 
 .newBoxTable .buttonCreateBox::before {
-    width: 14px;
+    width: 12px;
     height: 2.5px;
 }
 
 .newBoxTable .buttonCreateBox::after {
     width: 2.5px;
-    height: 14px;
+    height: 12px;
 }
 
 .newBoxTable .buttonCreateBox:hover {
@@ -209,7 +283,7 @@
     transform: scale(.94);
 }
 
-/*==================== Lista de tarefas ====================*/
+/*==================== 4. Lista de tarefas ====================*/
 
 .newBoxTable .newListaDeTarefasTemplate {
     flex: 1 1 auto;
@@ -217,7 +291,7 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
-    margin: 14px -18px 0 0;
+    margin: 13px -14px 0 0;
     padding: 0 12px 0 0;
     overflow-x: hidden;
     overflow-y: auto;
@@ -225,6 +299,8 @@
     scrollbar-gutter: stable;
     scrollbar-width: thin;
     scrollbar-color: rgba(47, 84, 184, .35) transparent;
+    transform-origin: left top;
+    transition: transform .25s;
 }
 
 .newBoxTable .newListaDeTarefasTemplate::-webkit-scrollbar {
@@ -244,29 +320,59 @@
     background: rgba(47, 84, 184, .5);
 }
 
-.newBoxTable .newListaDeTarefasTemplate {
-    transform-origin: left top;
-    transition: transform 0.25s;
-}
-
 .newBoxTable.comGuia.newListaDeTarefasTemplate {
-    transform: scaleX(0.5);
+    transform: scaleX(.5);
 }
 
-/*==================== Tarefa ====================*/
+.newBoxTable .newListaDeTarefasTemplate:empty::after {
+    content: "Adicione sua primeira tarefa abaixo";
+    flex: none;
+    display: grid;
+    place-items: center;
+    min-height: 96px;
+    padding: 12px;
+    border: 1px dashed var(--cor-borda);
+    border-radius: 14px;
+    color: var(--cor-texto-suave);
+    font-size: .76rem;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: center;
+}
 
-.newBoxTable .newListaDeTarefasTemplate li {
+/* `> li` e não `li`: sem o filho direto, a regra do cartão também alcançava
+   o <li> da lista de participantes, que fica dentro da tarefa, e o forçava a
+   virar coluna (nome numa linha, e-mail na outra). */
+.newBoxTable .newListaDeTarefasTemplate > li {
     flex: none;
     display: flex;
     flex-direction: column;
     gap: 10px;
     min-width: 0;
-    padding: 10px 10px 10px 14px;
+    padding: 11px 12px 12px;
     border: 1px solid var(--cor-borda);
     border-radius: 14px;
     background: var(--cor-campo);
     position: relative;
+    transition: background-color .4s ease, border-color .4s ease, box-shadow .4s ease;
+
+    /* `backwards` aplica o estado inicial antes da animação, mas não retém
+       `translate` depois de terminar. Com `both`, cada <li> continuava com
+       `translate: 0 0` e virava um contexto de empilhamento permanente, o que
+       prendia os menus (`position: fixed`) atrás das tarefas seguintes. */
+    animation: tarefaSobe .35s ease-out backwards;
 }
+
+/* Rede de segurança: o cartão que mantém um menu aberto sobe na pilha do
+   quadro. Os dropdowns são `position: fixed` e vivem dentro do contexto de
+   empilhamento do cartão, então elevar o <li> garante que fiquem acima das
+   tarefas seguintes mesmo durante/atrás de qualquer animação. */
+.newBoxTable .newListaDeTarefasTemplate > li:has(.textoTopo.opcoes-abertas),
+.newBoxTable .newListaDeTarefasTemplate > li:has(.tipoTimer.aberto, .tipoTimer.expandido) {
+    z-index: 6;
+}
+
+/*==================== 5. Tarefa ====================*/
 
 .newBoxTable .textoTopo {
     display: flex;
@@ -274,13 +380,11 @@
     align-items: center;
     justify-content: space-between;
     gap: 6px 10px;
+    position: relative;
+    z-index: 1;
+    anchor-scope: --opcoes;
 }
 
-/* OPÃ‡ÃƒO C: Grupo de botÃµes Ã  direita do tÃ­tulo */
-/* COMO FOI FEITO: O wrapper .botoesGrupo agrupa o botÃ£o de opÃ§Ãµes (â‹®) e */
-/* o container do timer (ðŸ•) na mesma linha, usando flexbox com gap para */
-/* espaÃ§amento entre eles. O justify-content: space-between do .textoTopo */
-/* empurra o grupo para a direita, enquanto o tÃ­tulo ocupa o espaÃ§o Ã  esquerda. */
 .newBoxTable .botoesGrupo {
     display: flex;
     align-items: center;
@@ -295,15 +399,14 @@
     text-overflow: ellipsis;
     white-space: nowrap;
     color: var(--cor-texto);
-    font-size: .95rem;
+    font-size: .9rem;
     font-weight: 600;
 }
 
-/* ---------- TÃ­tulo em ediÃ§Ã£o ---------- */
+/* ---------- Título em edição ---------- */
 
 .newBoxTable .textoTitulo[contenteditable="true"],
 .newBoxTable .inputEditarTitulo {
-
     margin: -3px -8px;
     padding: 3px 8px;
     border-radius: 8px;
@@ -317,7 +420,6 @@
     overflow-wrap: anywhere;
 }
 
-
 .newBoxTable .inputEditarTitulo {
     width: calc(100% + 16px);
     border: 0;
@@ -325,14 +427,15 @@
     color: var(--cor-texto);
 }
 
-/*==================== BotÃ£o de opÃ§Ãµes ====================*/
-
-/* O botÃ£o de opÃ§Ãµes abre um menu dropdown flutuante (popover) com as aÃ§Ãµes. */
+/* ---------- Botão de opções ---------- */
 
 .newBoxTable .buttonOpcoes {
     anchor-name: --opcoes;
     flex: none;
     flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 28px;
     height: 28px;
     padding: 0 2px;
@@ -341,15 +444,12 @@
     background: transparent;
     color: var(--cor-texto-suave);
     cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     transition: color .15s ease, background-color .15s ease, transform .15s ease;
 }
 
 .newBoxTable .buttonOpcoes:hover {
-    color: var(--cor-texto);
-    background: var(--cor-campo);
+    color: var(--cor-primaria);
+    background: var(--cor-primaria-suave);
     transform: scale(1.1);
 }
 
@@ -361,23 +461,7 @@
     pointer-events: none;
 }
 
-/*==================== AÃ§Ãµes da tarefa (Dropdown / Popover) ====================*/
-
-/* O container .textoTopo precisa ser o referencial de posiÃ§Ã£o para o dropdown */
-
-.newBoxTable .textoTopo {
-    anchor-scope: --opcoes;
-}
-
-.newBoxTable .buttonOpcoes {
-    anchor-name: --opcoes;
-}
-
-.newBoxTable .textoTopo {
-    anchor-scope: --opcoes;
-    z-index: 1;
-    position: relative;
-}
+/* ---------- Menu de ações (dropdown / popover) ---------- */
 
 .newBoxTable .acoes {
     position: fixed;
@@ -386,10 +470,7 @@
     right: anchor(right);
     position-visibility: anchor-visible;
     isolation: isolate;
-
-
     z-index: 1001;
-    background-color: #fff;
     display: flex;
     flex-direction: column;
     gap: 2px;
@@ -397,6 +478,7 @@
     min-width: 180px;
     border: 1px solid var(--cor-borda);
     border-radius: 10px;
+    background-color: #fff;
     opacity: 0;
     box-shadow: 0 4px 16px rgba(0, 0, 0, .12), 0 1px 4px rgba(0, 0, 0, .08);
     pointer-events: none;
@@ -426,11 +508,14 @@
     pointer-events: auto;
     opacity: 1;
     transform: translateY(0) scale(1);
-    background-color: white;
+    background-color: #fff;
 }
 
 .newBoxTable .acaoItem {
     flex: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
     width: 100%;
     height: 36px;
     padding: 0 10px;
@@ -442,11 +527,7 @@
     font-weight: 500;
     text-align: left;
     cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 8px;
     transition: background-color .12s ease, color .12s ease;
-
 }
 
 .newBoxTable .acaoItem:hover {
@@ -463,7 +544,56 @@
     outline-offset: -2px;
 }
 
-/*================================================================*/
+.newBoxTable .acaoItem svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    color: var(--cor-texto-suave);
+    pointer-events: none;
+}
+
+.newBoxTable .acaoItem:hover svg {
+    color: inherit;
+}
+
+.newBoxTable .acaoItem[aria-expanded="true"] {
+    background: var(--cor-primaria-suave);
+    color: var(--cor-primaria);
+}
+
+.newBoxTable .acaoItem.buttonRemover:hover {
+    background: rgba(255, 107, 107, .12);
+    color: var(--cor-perigo);
+}
+
+.newBoxTable .acaoItem.buttonConcluido:hover,
+.newBoxTable .acaoItem.buttonConcluido[aria-pressed="true"] {
+    background: rgba(34, 139, 34, .1);
+    color: forestgreen;
+}
+
+.newBoxTable .acaoDivisor {
+    flex-shrink: 0;
+    width: 100%;
+    height: 1px;
+    margin: 4px 0;
+    background: var(--cor-borda);
+}
+
+/* Container query: quando a box estiver em torno de 433px */
+@container (max-width: 433px) {
+    .newBoxTable .textoTopo {
+        flex-wrap: nowrap;
+    }
+
+    .newBoxTable .buttonOpcoes {
+        margin-left: auto;
+        flex-shrink: 0;
+    }
+}
+
+/*==================== 6. Timer / Pomodoro ====================*/
+
 .containerTimer {
     anchor-scope: --timer;
     display: inline-flex;
@@ -471,31 +601,36 @@
 
 .containerTimer .buttonTimer {
     anchor-name: --timer;
-
     display: flex;
     align-items: center;
     gap: 2px;
+    padding: 4px 6px;
     border: transparent;
+    border-radius: 6px;
     background: transparent;
     color: var(--cor-texto-suave);
     cursor: pointer;
     z-index: 11;
-    padding: 4px 6px;
-    border-radius: 6px;
     transition: color .15s ease, background-color .15s ease;
 }
 
+.containerTimer .buttonTimer:hover {
+    color: var(--cor-primaria);
+    background: var(--cor-primaria-suave);
+}
+
 .containerTimer .buttonTimer.pomodoroAtivo {
-    color: var(--cor-primaria, #0891b2);
     background: var(--cor-primaria-suave, rgba(8, 145, 178, .08));
-    font-weight: 600;
-    font-size: .82rem;
+    color: var(--cor-primaria, #0891b2);
     font-family: 'Space Grotesk', monospace;
+    font-size: .82rem;
+    font-weight: 600;
 }
 
 .containerTimer .buttonTimer.pomodoroAtivo:hover {
     background: var(--cor-primaria-suave, rgba(8, 145, 178, .15));
 }
+
 .tempoMiniatura {
     font-family: 'Space Grotesk', monospace;
     white-space: nowrap;
@@ -505,38 +640,25 @@
 .containerTimer .tipoTimer {
     position: fixed;
     position-anchor: --timer;
-
     top: calc(anchor(bottom) + 4px);
     right: anchor(right);
-
     position-visibility: anchor-visible;
-
     display: flex;
     flex-direction: column;
     gap: 2px;
-    padding: 6px 1px 1px 6px;
+    place-items: center;
     width: 180px;
     height: 88px;
-    place-items: center;
-
-
+    padding: 6px 1px 1px 6px;
     border: 1px solid var(--cor-borda);
     border-radius: 10px;
     background: #fff;
-
-    box-shadow: 0 4px 16px rgba(0, 0, 0, .12),
-    0 1px 4px rgba(0, 0, 0, .08);
-
+    box-shadow: 0 4px 16px rgba(0, 0, 0, .12), 0 1px 4px rgba(0, 0, 0, .08);
     pointer-events: none;
     opacity: 0;
-
     transform: translateY(-6px) scale(.96);
     transform-origin: top right;
-
-    transition: opacity .15s ease,
-    transform .2s ease,
-    height .3s ease;
-
+    transition: opacity .15s ease, transform .2s ease, height .3s ease;
     scrollbar-width: thin;
     scrollbar-color: rgba(47, 84, 184, .35) #f1f1f1;
     scrollbar-gutter: stable;
@@ -547,9 +669,8 @@
     opacity: 1;
     transform: translateY(0) scale(1);
     z-index: 1002;
-
-    font-family: 'Space Grotesk', serif;
     border-radius: 8px;
+    font-family: 'Space Grotesk', serif;
 }
 
 .containerTimer .tipoTimer.expandido {
@@ -588,24 +709,20 @@
     background: #a8a8a8;
 }
 
-
 .opcaoPomodoro,
 .timerHora {
     position: relative;
     flex: 1;
     width: 150px;
     height: 36px;
-    background: white;
+    background: #fff;
     color: var(--cor-texto);
     font-size: .82rem;
     font-weight: 500;
-    border-radius: 8px;
-
     border-color: transparent;
+    border-radius: 8px;
     box-shadow: 0 4px 16px rgba(0, 0, 0, .12), 0 1px 4px rgba(0, 0, 0, .08);
-    transition: opacity .15s ease,
-    transform .2s ease;
-
+    transition: opacity .15s ease, transform .2s ease;
 }
 
 .opcaoPomodoro:hover,
@@ -614,17 +731,16 @@
     color: var(--cor-primaria);
     transform: translateY(-2px) scale(.99);
     transform-origin: top right;
-    transition: opacity .15s ease, transform .2s ease;
 }
 
 .pomodoro {
     position: relative;
-    color: black;
-    text-shadow: 0 0 1px;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 8px;
+    color: #000;
+    text-shadow: 0 0 1px;
 }
 
 .pomodoro .ciclos {
@@ -640,13 +756,13 @@
 }
 
 .pomodoro .ciclos .ciclo {
-    width: 22px;
-    height: 22px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 9px;
+    width: 22px;
+    height: 22px;
     border: 1px solid var(--cor-borda, #e2e8f0);
+    border-radius: 9px;
     background: transparent;
     color: #16a34a;
     box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
@@ -669,7 +785,7 @@
     height: 15px;
     border-radius: 9px;
     background: transparent;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .3);
 }
 
 .pomodoro .ciclos .circuloDeCiclo.concluido {
@@ -677,7 +793,7 @@
 }
 
 .relogio {
-    position: relative; /* referÃªncia para o anel e o texto */
+    position: relative; /* referência para o anel e o texto */
     width: 120px;
     aspect-ratio: 1; /* altura = largura (quadrado) */
 }
@@ -694,40 +810,40 @@
     position: absolute;
     inset: 0;
     display: grid;
-    place-items: center; /* centraliza o texto no cÃ­rculo */
+    place-items: center; /* centraliza o texto no círculo */
 }
 
 .botaoStart {
     position: absolute;
     bottom: 25px;
-    background: transparent;
     border: none;
-    opacity: 0.5;
+    background: transparent;
+    opacity: .5;
 }
 
 .relogio .divInputPomodoro {
     position: absolute;
-    margin: auto;
     inset: 0;
     display: grid;
     place-items: center;
-    background: transparent;
-    border: none;
-    color: black;
-    font-size: inherit;
-    font-family: inherit;
-    text-shadow: 0 0 1px;
-    text-align: center;
     width: 50%;
     height: 50%;
+    margin: auto;
+    border: none;
+    background: transparent;
+    color: #000;
+    font-size: inherit;
+    font-family: inherit;
+    text-align: center;
+    text-shadow: 0 0 1px;
 }
 
 .divInputPomodoro:focus {
-    background: transparent;
-    color: black;
     border: 0;
     outline: none;
-    box-shadow: none
+    background: transparent;
+    color: #000;
+    box-shadow: none;
 }
 
 .anel circle {
@@ -751,136 +867,40 @@
 }
 
 .buttonAddHora {
-    display: flex;
-    justify-content: center;
-    font-size: 12px;
-    color: black;
     position: absolute;
     bottom: 85%;
     left: 86%;
+    display: flex;
     align-items: center;
+    justify-content: center;
     width: 15px;
     height: 15px;
-    border-radius: 5px;
     border: 1px solid var(--cor-borda);
+    border-radius: 5px;
+    color: #000;
+    font-size: 12px;
     transition: background-color .15s ease, transform .15s ease, box-shadow .15s ease;
 }
 
 .buttonAddHora:hover {
-    justify-content: center;
-    color: white;
-    background:darkolivegreen;
+    background: darkolivegreen;
+    color: #fff;
     transform: scale(1.1);
     box-shadow: 0 2px 6px rgba(0, 0, 0, .12);
 }
 
 .labelHoraInicio.LabelHoraFim {
-    font-size: 1.10rem;
     color: var(--cor-texto-suave);
+    font-size: 1.1rem;
 }
 
 .horario .horaInicio {
     margin-bottom: 10px;
 }
 
-/* .miniaturaPomodoro removido â€” OPÃ‡ÃƒO 2: o botÃ£o do timer agora Ã© a miniatura */
+/*==================== 7. Datas e descrição ====================*/
 
-
-/* ============================================================== */
-
-.newBoxTable .acaoItem svg {
-    width: 16px;
-    height: 16px;
-    flex-shrink: 0;
-    color: var(--cor-texto-suave);
-    pointer-events: none;
-}
-
-.newBoxTable .acaoItem:hover svg {
-    color: inherit;
-}
-
-.newBoxTable .acaoItem[aria-expanded="true"] {
-    background: var(--cor-primaria-suave);
-    color: var(--cor-primaria);
-}
-
-.newBoxTable .acaoItem.buttonRemover:hover {
-    background: rgba(255, 107, 107, .12);
-    color: var(--cor-perigo);
-}
-
-.newBoxTable .acaoItem.buttonConcluido:hover,
-.newBoxTable .acaoItem.buttonConcluido[aria-pressed="true"] {
-    background: rgba(34, 139, 34, .1);
-    color: forestgreen;
-}
-
-.newBoxTable .acaoDivisor {
-    width: 100%;
-    height: 1px;
-    background: var(--cor-borda);
-    margin: 4px 0;
-    flex-shrink: 0;
-}
-
-/* Container query: quando a box estiver em torno de 433px */
-@container (max-width: 433px) {
-    .newBoxTable .textoTopo {
-        flex-wrap: nowrap;
-    }
-
-    .newBoxTable .buttonOpcoes {
-        margin-left: auto;
-        flex-shrink: 0;
-    }
-}
-
-/*==================== Tarefa concluÃ­da ====================*/
-
-.newBoxTable .newListaDeTarefasTemplate li.tarefaConcluida .textoTitulo {
-    opacity: .7;
-    text-decoration: line-through;
-}
-
-/*==================== Resumos ====================*/
-
-.newBoxTable .textoHidden,
-.newBoxTable .descricaoHidden {
-    display: block;
-    flex-basis: 100%;
-    width: 100%;
-    margin-top: 5px;
-    color: var(--cor-texto);
-    font-size: .75rem;
-    overflow-wrap: anywhere;
-}
-
-/*==================== Painel de datas e descriÃ§Ã£o ====================*/
-
-.newBoxTable .caixaDeTarefas {
-    display: flex;
-    position: relative;
-    flex-direction: column;
-    gap: 6px;
-    width: 100%;
-}
-
-.newBoxTable .newListaDeTarefasTemplate li {
-    transition: background-color 0.4s ease,
-    border-color 0.4s ease,
-    box-shadow 0.4s ease;
-}
-
-.newBoxTable .newListaDeTarefasTemplate li.tarefaConcluida {
-    background-color: #dcfce7;
-    border-color: #22c55e;
-    box-shadow: 0 0 10px rgba(34, 197, 94, 0.2);
-}
-
-/*==================== Painel de datas e descriÃ§Ã£o ====================*/
-
-/* SuperfÃ­cie suave: fundo claro, borda fina e anel de foco no destaque */
+/* Superfície suave: fundo claro, borda fina e anel de foco no destaque */
 .newBoxTable .datasInicioeFim {
     display: flex;
     flex-wrap: wrap;
@@ -899,11 +919,11 @@
     border: 1px solid var(--cor-borda);
     border-radius: 12px;
     background: var(--cor-campo);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9),
-    0 1px 2px rgba(27, 36, 51, .04);
+    box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, .9),
+            0 1px 2px rgba(27, 36, 51, .04);
     color: var(--cor-texto);
-    transition: border-color .18s ease, background-color .18s ease,
-    box-shadow .18s ease;
+    transition: border-color .18s ease, background-color .18s ease, box-shadow .18s ease;
 }
 
 .newBoxTable .campoData svg,
@@ -978,34 +998,43 @@
     margin-top: 10px;
 }
 
+.newBoxTable .caixaDeTarefas {
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+}
 
+/*==================== 8. Participantes ====================*/
 
-/*====================Caixa de Participantes====================*/
 .newBoxTable .divParticipantes {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     width: 100%;
     margin-top: 10px;
-    padding: 10px;
+    padding: 5px;
     border: 1px solid var(--cor-borda);
-    border-radius: 10px;
+    border-radius: 12px;
     background: var(--cor-campo);
     box-sizing: border-box;
 }
 
 .newBoxTable .inputNomeParticipantes,
-.newBoxTable .inputEmailParticipantes {
+.newBoxTable .inputEmailParticipantes,
+.newBoxTable .inputParticipantes,
+.newBoxTable .inputEmailParticipante {
     flex: 1 1 140px;
     min-width: 0;
-    height: 38px;
-    padding: 0 10px;
+    height: 36px;
+    padding: 0 12px;
     border: 1px solid var(--cor-borda);
     border-radius: 8px;
     background: #fff;
     color: var(--cor-texto);
     font-family: inherit;
-    font-size: .82rem;
+    font-size: .8rem;
     outline: none;
     transition: border-color .18s ease, box-shadow .18s ease;
     box-sizing: border-box;
@@ -1016,129 +1045,246 @@
     color: var(--cor-texto-suave);
 }
 
+.newBoxTable .inputNomeParticipantes:hover,
+.newBoxTable .inputEmailParticipantes:hover,
 .newBoxTable .inputNomeParticipantes:focus,
 .newBoxTable .inputEmailParticipantes:focus {
-    border-color: var(--cor-primaria);
+    border-color: rgba(47, 84, 184, .35);
+}
+
+.newBoxTable .inputNomeParticipantes:focus,
+.newBoxTable .inputEmailParticipantes:focus {
     box-shadow: 0 0 0 3px rgba(47, 84, 184, .14);
 }
 
 .newBoxTable .botaoAdicionarParticipante {
-    flex: 0 0 38px;
-    width: 38px;
-    height: 38px;
-    border: 1px solid rgba(47, 84, 184, .25);
-    border-radius: 8px;
-    background: rgba(47, 84, 184, .08);
-    color: var(--cor-primaria);
-    cursor: pointer;
+    flex: 0 0 36px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid rgba(47, 84, 184, .25);
+    border-radius: 8px;
+    background: var(--cor-primaria-suave);
+    color: var(--cor-primaria);
+    cursor: pointer;
+    transition: background-color .18s ease, border-color .18s ease, transform .12s ease;
 }
 
 .newBoxTable .botaoAdicionarParticipante::before {
     content: "+";
-    font-size: 1.2rem;
-    line-height: 1;
+    font-size: 1.1rem;
     font-weight: 600;
+    line-height: 1;
+}
+
+.newBoxTable .botaoAdicionarParticipante:hover {
+    background: rgba(47, 84, 184, .16);
+    border-color: rgba(47, 84, 184, .4);
+}
+
+.newBoxTable .botaoAdicionarParticipante:active {
+    transform: scale(.96);
 }
 
 .newBoxTable .ulDeParticipantes {
-    width: 100%;
-    margin: 8px 0 0;
-    padding: 0;
-    list-style: none;
     display: flex;
     flex-direction: column;
     gap: 6px;
+    width: 100%;
+    margin: 8px 0 0;
+    min-width: 0;
+    padding: 0;
+    list-style: none;
 }
 
+
 .newBoxTable .listaDeParticipantes {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-sizing: border-box;
+    width: 75%;
+    max-width: 100%;
+    min-width: 0;
     padding: 8px 10px;
     border: 1px solid var(--cor-borda);
-    border-radius: 8px;
+    border-radius: 15px;
     background: #fff;
+    color: var(--cor-texto);
     font-size: .78rem;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.newBoxTable .listaDeParticipantes .nomeParticipante {
+    flex: 0 0 auto;
+    max-width: 55%;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 600;
+}
+
+.newBoxTable .listaDeParticipantes .separadorParticipante {
+    flex: none;
+    color: var(--cor-texto-suave);
+    opacity: .6;
+}
+
+.newBoxTable .listaDeParticipantes .emailParticipante {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--cor-texto-suave);
+}
+.newBoxTable .listaDeParticipantes .spanInicialNome {
+    position: relative;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2f54b8, #6a8ef0);
+    color: #fff;
+    font-size: .62rem;
+    font-weight: 700;
+    letter-spacing: .02em;
+    line-height: 1;
+}
+.newBoxTable .acoes-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.newBoxTable .acoes-wrapper .contadorPart {
+    align-self: center;
+    margin: 0;
+}
+
+.newBoxTable .contadorPart {
+    display: flex;
+    position: absolute;
+    right: 80px;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 28px;
+    width: 50px;
+    padding: 4px 9px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--cor-primaria);
+    font-size: .68rem;
+    font-weight: 600;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.newBoxTable .contadorPart svg {
+    width: 14px;
+    height: 14px;
+}
+
+.newBoxTable .contadorPart .contadorNum {
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+}
+
+/*==================== 9. Tarefa concluída e resumos ====================*/
+
+.newBoxTable .newListaDeTarefasTemplate > li.tarefaConcluida {
+    background-color: #f0fdf4;
+    border-color: #86efac;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, .1);
+}
+
+.newBoxTable .newListaDeTarefasTemplate > li.tarefaConcluida .textoTitulo {
+    opacity: .7;
+    text-decoration: line-through;
+}
+
+.newBoxTable .textoHidden,
+.newBoxTable .descricaoHidden {
+    display: block;
+    flex-basis: 100%;
+    width: 100%;
+    margin-top: 5px;
+    color: var(--cor-texto);
+    font-size: .75rem;
+    line-height: 1.5;
     overflow-wrap: anywhere;
 }
 
-
-/*==================== Atributo hidden ====================*/
-.newBoxTable [hidden] {
-    display: none;
+.newBoxTable .textoHidden {
+    color: var(--cor-texto-suave);
+    font-size: .72rem;
 }
 
-.blocoDeAnotacoes {
-    background: black;
-    width: 300px;
-    height: 300px;
+.newBoxTable .descricaoHidden {
+    color: #4f5a70;
+    font-size: .76rem;
 }
 
-/*=====================Double click sobre a box================*/
+/*==================== 10. Anotações, guia e efeitos ====================*/
 
+/* Clique duplo na box */
 .pulso {
     position: fixed;
     width: 24px;
     height: 24px;
     margin: -12px 0 0 -12px;
+    border: 2px solid rgba(0, 0, 0, .35);
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.6);
-    border: 2px solid rgba(0, 0, 0, 0.35);
+    background: rgba(255, 255, 255, .6);
     pointer-events: none;
-    animation: pulso 0.5s ease-out forwards;
+    animation: pulso .5s ease-out forwards;
     z-index: 9999;
 }
 
-@keyframes pulso {
-    from {
-        transform: scale(0.3);
-        opacity: 1;
-    }
-    to {
-        transform: scale(2);
-        opacity: 0;
-    }
-}
-
-/*=====================Guia pontilhada================*/
+/* Guia pontilhada entre blocos */
 .guiaPontilhada {
     position: absolute;
-    pointer-events: none;
-}
-
-.guiaPontilhada {
     left: 50%;
     top: 0;
     height: 0;
-    border-left: 3px dotted rgba(0, 0, 0, 0.55);
-    transition: border-color 0.2s;
+    border-left: 3px dotted rgba(0, 0, 0, .55);
+    pointer-events: none;
+    transition: border-color .2s;
 }
 
 .guiaPontilhada.completa {
-    border-color: rgba(0, 0, 0, 0.55);
+    border-color: rgba(0, 0, 0, .55);
+}
+
+.guiaPontilhada.fixa {
+    border-left-style: dotted;
+    opacity: .8;
 }
 
 .guiaPontilhada.fixa.completa {
     height: 100% !important;
 }
 
-.guiaPontilhada.fixa {
-    border-left-style: dotted;
-    opacity: 0.8;
-}
-
 .newBoxTable > *:not(.guiaPontilhada) {
     max-width: 100%;
-    transition: max-width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: max-width .45s cubic-bezier(.22, 1, .36, 1);
 }
 
 .newBoxTable > *:not(.guiaPontilhada):not(.divBloco) {
     width: 100%;
     max-width: 100%;
     box-sizing: border-box;
-
-    transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-    max-width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    transition:
+            width .5s cubic-bezier(.22, 1, .36, 1),
+            max-width .5s cubic-bezier(.22, 1, .36, 1);
 }
 
 .newBoxTable.comGuia > *:not(.guiaPontilhada):not(.divBloco):not(.btnCriarBlocoDeAnotacoes) {
@@ -1146,35 +1292,26 @@
     max-width: 50%;
 }
 
-/*======================BLOCO DE ANOTACOES=======================*/
+/* ---------- Bloco de anotações ---------- */
 
 .btnCriarBlocoDeAnotacoes {
     position: absolute;
+    top: 50%;
+    left: 75%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 40px !important;
     height: 40px !important;
     min-width: 40px;
     max-width: 40px !important;
-    top: 50%;
-    left: 75%;
-    transform: translate(-50%, -50%);
     border: none;
     border-radius: 50%;
     background: #2f54b8;
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    color: #fff;
     cursor: pointer;
+    transform: translate(-50%, -50%);
     animation: aparecer 1s ease-out forwards;
-}
-
-@keyframes aparecer {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
 }
 
 .divBloco {
@@ -1183,30 +1320,27 @@
     right: 0;
     width: 50%;
     height: 100%;
+    padding: 0 1.8px 0 0;
     box-sizing: border-box;
     z-index: 2;
-
-    padding: 0 1.8px 0 0
 }
 
 .blocoDeAnotacoes {
     --altura-linha: 28px;
-    --cor-linha: rgba(0, 0, 0, 0.2);
+    --cor-linha: rgba(0, 0, 0, .2);
 
     position: relative;
     width: 100%;
     height: 100%;
-    box-sizing: border-box;
     padding: 0 16px 0 8px;
     border: none;
     outline: none;
     resize: none;
     overflow-y: auto;
-
+    box-sizing: border-box;
     font: inherit;
     font-size: 16px;
     line-height: var(--altura-linha);
-
     background-color: transparent;
     background-image: repeating-linear-gradient(
             to bottom,
@@ -1215,17 +1349,6 @@
             var(--cor-linha) calc(var(--altura-linha) - 1px),
             var(--cor-linha) var(--altura-linha)
     );
-}
-
-@keyframes surgirLinhas {
-
-    from {
-        opacity: 0
-    }
-    to {
-        opacity: 1
-    }
-
 }
 
 .blocoDeAnotacoes::-webkit-scrollbar {
@@ -1253,3 +1376,77 @@
     outline: none;
 }
 
+/*==================== 11. Utilitários e movimento reduzido ====================*/
+
+.newBoxTable button:focus-visible {
+    outline: 2px solid var(--cor-primaria);
+    outline-offset: 2px;
+}
+
+/* O atributo `hidden` precisa vencer regras como `.newBoxTable .contadorPart
+   { display: flex }`, que têm a mesma especificidade e vêm depois na folha. */
+.newBoxTable [hidden] {
+    display: none !important;
+}
+
+@keyframes boxPop {
+    0% {
+        opacity: 0;
+        scale: .86;
+    }
+    60% {
+        opacity: 1;
+    }
+    78% {
+        scale: 1.012;
+    }
+    100% {
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+@keyframes tarefaSobe {
+    from {
+        opacity: 0;
+        translate: 0 6px;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@keyframes pulso {
+    from {
+        transform: scale(.3);
+        opacity: 1;
+    }
+    to {
+        transform: scale(2);
+        opacity: 0;
+    }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .newBoxTable,
+    .newBoxTable .newListaDeTarefasTemplate li,
+    .btnCriarBlocoDeAnotacoes,
+    .pulso {
+        animation: none !important;
+    }
+
+    .newBoxTable {
+        opacity: 1;
+        scale: 1;
+    }
+}
