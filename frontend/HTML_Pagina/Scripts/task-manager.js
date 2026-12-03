@@ -213,6 +213,7 @@ function botaoAdicionar() {
 function contadorParticipantes() {
     const contador = document.createElement('div')
     contador.classList.add('contadorPart')
+    contador.hidden=true
     contador.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <circle cx="12" cy="8" r="4"></circle>
     <path d="M4 21a8 8 0 0 1 16 0"></path>
@@ -249,17 +250,13 @@ function configuracaoPainelParticipantes({buttonParticipantes,li}) {
         const btnAdd = botaoAdicionar()
         const ulDeParticipantes = document.createElement('ul');
         ulDeParticipantes.className = 'ulDeParticipantes'
-        const contador =contadorParticipantes()
+        const contador = contadorParticipantes()
 
         const painel = document.createElement('div')
         painel.className = 'divParticipantes'
         painel.append(inputNome, inputEmail, btnAdd);
-        painel.style.width = '50px'
-        painel.style.height = '50px'
-        painel.style.background = 'black'
 
         function adicionar() {
-
             const nome = inputNome.value.trim()
             const email = inputEmail.value.trim()
 
@@ -268,19 +265,28 @@ function configuracaoPainelParticipantes({buttonParticipantes,li}) {
 
             participantes.push({nome, email})
             ulDeParticipantes.append(listaDeParticipantes({nome, email}))
-            contador.querySelector('.contadorNum').textContent = String(participantes.length);
-            contador.hidden = true
+            contador.querySelector('.contadorNum').textContent = String(participantes.length)
+            contador.hidden = participantes.length === 0
         }
-        btnAdd.addEventListener('click',adicionar)
-        for(const input of [inputNome,inputEmail]){
-            input.addEventListener('keydown',(e)=>{
-                if(e.key==='Enter'){
+
+        btnAdd.addEventListener('click', adicionar)
+        for (const input of [inputNome, inputEmail]) {
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
                     adicionar()
                 }
             })
         }
 
-        li.append(painel,ulDeParticipantes,contador)
+        const acoesWrapper = li.querySelector('.acoes-wrapper')
+        const buttonOpcoes = li.querySelector('.buttonOpcoes')
+        if (acoesWrapper && buttonOpcoes) {
+            acoesWrapper.insertBefore(contador, buttonOpcoes)
+        } else {
+            li.append(contador)
+        }
+
+        li.append(painel, ulDeParticipantes)
         return painel;
     }
     buttonParticipantes.addEventListener('click',()=>{

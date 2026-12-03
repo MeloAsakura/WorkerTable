@@ -1,8 +1,4 @@
-/* ==========================================================================
-   Tema das boxes do app — mesma linguagem visual da vitrine da página inicial
-   (cartão branco, cantos amplos, sombras em camadas e pop-up na criação).
-   Carregado depois de box-styles.css, vence empates de especificidade.
-   ========================================================================== */
+
 
 .newBoxTable {
     --cor-primaria: #2f54b8;
@@ -260,28 +256,129 @@
 
 /* ==================== Participantes ==================== */
 
-.newBoxTable .participantes {
-    gap: 6px;
+.newBoxTable .divParticipantes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
     width: 100%;
-    padding: 6px;
+    margin-top: 10px;
+    padding: 10px;
     border: 1px solid var(--cor-borda);
     border-radius: 12px;
-    background: #fff;
+    background: var(--cor-campo);
+    box-sizing: border-box;
 }
 
+.newBoxTable .inputNomeParticipantes,
+.newBoxTable .inputEmailParticipantes,
 .newBoxTable .inputParticipantes,
 .newBoxTable .inputEmailParticipante {
-    height: 34px;
-    padding: 0 10px;
+    flex: 1 1 140px;
+    min-width: 0;
+    height: 36px;
+    padding: 0 12px;
+    border: 1px solid var(--cor-borda);
     border-radius: 8px;
+    background: #fff;
+    color: var(--cor-texto);
+    font-family: inherit;
+    font-size: .8rem;
+    outline: none;
+    transition: border-color .18s ease, box-shadow .18s ease;
+    box-sizing: border-box;
+}
+
+.newBoxTable .inputNomeParticipantes::placeholder,
+.newBoxTable .inputEmailParticipantes::placeholder {
+    color: var(--cor-texto-suave);
+}
+
+.newBoxTable .inputNomeParticipantes:hover,
+.newBoxTable .inputEmailParticipantes:hover,
+.newBoxTable .inputNomeParticipantes:focus,
+.newBoxTable .inputEmailParticipantes:focus {
+    border-color: rgba(47, 84, 184, .35);
+}
+
+.newBoxTable .inputNomeParticipantes:focus,
+.newBoxTable .inputEmailParticipantes:focus {
+    box-shadow: 0 0 0 3px rgba(47, 84, 184, .14);
+}
+
+.newBoxTable .botaoAdicionarParticipante {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid rgba(47, 84, 184, .25);
+    border-radius: 8px;
+    background: var(--cor-primaria-suave);
+    color: var(--cor-primaria);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color .18s ease, border-color .18s ease, transform .12s ease;
+}
+
+.newBoxTable .botaoAdicionarParticipante::before {
+    content: "+";
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.newBoxTable .botaoAdicionarParticipante:hover {
+    background: rgba(47, 84, 184, .16);
+    border-color: rgba(47, 84, 184, .4);
+}
+
+.newBoxTable .botaoAdicionarParticipante:active {
+    transform: scale(.96);
+}
+
+.newBoxTable .ulDeParticipantes {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.newBoxTable .listaDeParticipantes {
+    padding: 8px 10px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--cor-texto);
     font-size: .78rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.newBoxTable .acoes-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.newBoxTable .acoes-wrapper .contadorPart {
+    align-self: center;
+    margin: 0;
 }
 
 .newBoxTable .contadorPart {
-    align-self: flex-start;
-    display: inline-flex;
+    display: flex;
+    position: relative;
+    transform: translateY(-38px) translateX(190px);
     align-items: center;
+    justify-content: center;
     gap: 6px;
+    min-height: 28px;
+    width: 50px;
     padding: 4px 9px;
     border: 1px solid var(--cor-borda);
     border-radius: 999px;
@@ -290,6 +387,7 @@
     font-size: .68rem;
     font-weight: 600;
     line-height: 1;
+    flex-shrink: 0;
 }
 
 .newBoxTable .contadorPart svg {
@@ -299,6 +397,7 @@
 
 .newBoxTable .contadorPart .contadorNum {
     font-variant-numeric: tabular-nums;
+    line-height: 1;
 }
 
 /* ==================== Movimento reduzido ==================== */
