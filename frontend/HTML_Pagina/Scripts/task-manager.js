@@ -213,22 +213,32 @@ function botaoAdicionar() {
 function removerParticipante() {
     const removerParticipantebutton = document.createElement('button')
     removerParticipantebutton.classList.add('removerParticipante')
-    removerParticipantebutton.textContent='x'
-
+    removerParticipantebutton.type = 'button'
+    removerParticipantebutton.innerHTML=`<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6">
+    </polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>`
     return removerParticipantebutton
 }
 
 function contadorParticipantes() {
     const contador = document.createElement('div')
     contador.classList.add('contadorPart')
-    contador.hidden=true
+    contador.setAttribute('role', 'status')
     contador.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <circle cx="12" cy="8" r="4"></circle>
     <path d="M4 21a8 8 0 0 1 16 0"></path>
 </svg>
  <span class="contadorNum">0</span>`;
-    contador.setAttribute('aria-label', 'Contador de Participantes')
+    atualizarContadorParticipantes(contador, 0)
     return contador;
+}
+
+function atualizarContadorParticipantes(contador, total) {
+    const rotulo = total === 1 ? 'participante' : 'participantes'
+    const texto = `${total} ${rotulo}`
+    contador.querySelector('.contadorNum').textContent = String(total)
+    contador.setAttribute('aria-label', texto)
+    contador.title = texto
+    contador.hidden = total === 0
 }
 function listaDeParticipantes({nome,email}){
     const li = document.createElement('li')
@@ -296,10 +306,20 @@ function configuracaoPainelParticipantes({buttonParticipantes,li}) {
             if (!nome) return inputNome.focus()
             if (!email) return inputEmail.focus()
 
-            participantes.push({nome, email})
-            ulDeParticipantes.append(listaDeParticipantes({nome, email}))
-            contador.querySelector('.contadorNum').textContent = String(participantes.length)
-            contador.hidden = participantes.length === 0
+            const participante = {nome, email}
+            const item = listaDeParticipantes(participante)
+            const btnRemover = item.querySelector('.removerParticipante')
+
+            btnRemover.setAttribute('aria-label', `Remover ${nome}`)
+            btnRemover.addEventListener('click', () => {
+                item.remove()
+                participantes = participantes.filter((p) => p !== participante)
+                atualizarContadorParticipantes(contador, participantes.length)
+            })
+
+            participantes.push(participante)
+            ulDeParticipantes.append(item)
+            atualizarContadorParticipantes(contador, participantes.length)
         }
 
         btnAdd.addEventListener('click', adicionar)
@@ -310,16 +330,7 @@ function configuracaoPainelParticipantes({buttonParticipantes,li}) {
                 }
             })
         }
-
-        const acoesWrapper = li.querySelector('.acoes-wrapper')
-        const buttonOpcoes = li.querySelector('.buttonOpcoes')
-        if (acoesWrapper && buttonOpcoes) {
-            acoesWrapper.insertBefore(contador, buttonOpcoes)
-        } else {
-            li.append(contador)
-        }
-
-        li.append(painel, ulDeParticipantes)
+        li.append(painel, ulDeParticipantes, contador)
         return painel;
     }
     buttonParticipantes.addEventListener('click',()=>{

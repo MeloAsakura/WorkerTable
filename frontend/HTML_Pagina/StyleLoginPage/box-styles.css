@@ -1101,6 +1101,10 @@
 }
 
 
+.newBoxTable .ulDeParticipantes:empty {
+    display: none;
+}
+
 .newBoxTable .listaDeParticipantes {
     display: flex;
     align-items: center;
@@ -1155,47 +1159,70 @@
     font-weight: 700;
     letter-spacing: .02em;
     line-height: 1;
-}
-.newBoxTable .acoes-wrapper {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-shrink: 0;
-}
 
-.newBoxTable .acoes-wrapper .contadorPart {
-    align-self: center;
-    margin: 0;
 }
+/* ---------- Contador de participantes ----------*/
 
 .newBoxTable .contadorPart {
-    display: flex;
     position: absolute;
-    right: 80px;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    min-height: 28px;
-    width: 50px;
-    padding: 4px 9px;
-    border: 1px solid var(--cor-borda);
-    border-radius: 999px;
-    background: #fff;
+    right: 10px;
+    bottom: 10px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    box-sizing: border-box;
+    border: 1px solid rgba(47, 84, 184, .2);
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 26%, #fff 0%, var(--cor-primaria-suave) 72%);
+    box-shadow: 0 8px 16px -8px rgba(20, 35, 85, .55), inset 0 1px 0 #fff;
     color: var(--cor-primaria);
-    font-size: .68rem;
-    font-weight: 600;
     line-height: 1;
-    flex-shrink: 0;
 }
 
 .newBoxTable .contadorPart svg {
+    flex: none;
     width: 14px;
     height: 14px;
+    transform: translateY(-1px);
 }
 
 .newBoxTable .contadorPart .contadorNum {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    display: grid;
+    place-items: center;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: var(--cor-primaria);
+    color: #fff;
+    font-size: .56rem;
+    font-weight: 700;
     font-variant-numeric: tabular-nums;
-    line-height: 1;
+    box-shadow: 0 0 0 2px #fff;
+}
+
+/*===============Botao De Remocao de Participante===========*/
+.newBoxTable .listaDeParticipantes .removerParticipante {
+    width: 25px;
+    height: 25px;
+    background: transparent;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.newBoxTable .listaDeParticipantes .removerParticipante:hover {
+    background: #ff6b6b;
+}
+.newBoxTable .listaDeParticipantes .removerParticipante svg {
+    background: #ff6b6b;
 }
 
 /*==================== 9. Tarefa concluída e resumos ====================*/
@@ -1384,7 +1411,7 @@
 }
 
 /* O atributo `hidden` precisa vencer regras como `.newBoxTable .contadorPart
-   { display: flex }`, que têm a mesma especificidade e vêm depois na folha. */
+   { display: grid }`, que têm a mesma especificidade e vêm antes na folha. */
 .newBoxTable [hidden] {
     display: none !important;
 }
