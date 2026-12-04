@@ -210,6 +210,14 @@ function botaoAdicionar() {
     return botao
 }
 
+function removerParticipante() {
+    const removerParticipantebutton = document.createElement('button')
+    removerParticipantebutton.classList.add('removerParticipante')
+    removerParticipantebutton.textContent='x'
+
+    return removerParticipantebutton
+}
+
 function contadorParticipantes() {
     const contador = document.createElement('div')
     contador.classList.add('contadorPart')
@@ -248,7 +256,9 @@ function listaDeParticipantes({nome,email}){
     spanInicialNome.setAttribute('aria-hidden','true')
     spanInicialNome.textContent = inicial
 
-    li.append(spanInicialNome, nomeNegrito, separador, emailTexto);
+    const btnRemove= removerParticipante()
+
+    li.append(spanInicialNome, nomeNegrito, separador, emailTexto,btnRemove);
     return li
 }
 function configuracaoPainelParticipantes({buttonParticipantes,li}) {
