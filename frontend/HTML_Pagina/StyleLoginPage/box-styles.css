@@ -1211,6 +1211,8 @@
 .newBoxTable .listaDeParticipantes .removerParticipante {
     width: 25px;
     height: 25px;
+    align-items: center;
+    color: var(--cor-texto-suave);
     background: transparent;
     border: none;
     border-radius: 999px;
@@ -1219,10 +1221,14 @@
 }
 
 .newBoxTable .listaDeParticipantes .removerParticipante:hover {
-    background: #ff6b6b;
+    background: transparent;
+    border: none;
+    color:  #FF6B6BFF;
+    transition: background-color 0.8s ease;
 }
 .newBoxTable .listaDeParticipantes .removerParticipante svg {
-    background: #ff6b6b;
+    align-self: center;
+    background: transparent;
 }
 
 /*==================== 9. Tarefa concluída e resumos ====================*/

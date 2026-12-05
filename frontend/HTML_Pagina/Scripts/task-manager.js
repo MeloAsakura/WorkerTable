@@ -71,8 +71,9 @@ function configurarTitulo(elementos, titulo) {
 // Remove a tarefa da lista
 function configurarRemocao(elementos) {
     elementos.botaoRemover.addEventListener('click', () => {
+        const lista= elementos.li.parentElement;
         elementos.li.remove();
-        atualizarContadorTarefas(elementos)
+        atualizarContadorTarefas(lista)
     });
 }
 
