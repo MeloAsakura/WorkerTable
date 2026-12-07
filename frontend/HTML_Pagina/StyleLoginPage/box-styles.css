@@ -1211,6 +1211,8 @@
 .newBoxTable .listaDeParticipantes .removerParticipante {
     width: 25px;
     height: 25px;
+    align-items: center;
+    color: var(--cor-texto-suave);
     background: transparent;
     border: none;
     border-radius: 999px;
@@ -1219,10 +1221,14 @@
 }
 
 .newBoxTable .listaDeParticipantes .removerParticipante:hover {
-    background: #ff6b6b;
+    background: transparent;
+    border: none;
+    color:  #FF6B6BFF;
+    transition: background-color 0.8s ease;
 }
 .newBoxTable .listaDeParticipantes .removerParticipante svg {
-    background: #ff6b6b;
+    align-self: center;
+    background: transparent;
 }
 
 /*==================== 9. Tarefa concluída e resumos ====================*/
@@ -1259,6 +1265,18 @@
     color: #4f5a70;
     font-size: .76rem;
 }
+/*==================== Horas ====================*/
+.newBoxTable .spanHoras{
+    padding: 5px 5px 5px 5px;
+    margin: 2px;
+    background-color: white;
+    border: 1px solid var(--cor-texto-suave);
+    border-radius: 15px;
+    font-size: 0.70rem;
+
+}
+
+
 
 /*==================== 10. Anotações, guia e efeitos ====================*/
 
@@ -1279,7 +1297,7 @@
 /* Guia pontilhada entre blocos */
 .guiaPontilhada {
     position: absolute;
-    left: 50%;
+    left: 50%;!important;
     top: 0;
     height: 0;
     border-left: 3px dotted rgba(0, 0, 0, .55);
