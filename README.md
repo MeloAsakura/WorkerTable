@@ -13,18 +13,13 @@ WorkerTable/
 ├── backend/
 │   ├── pom.xml                      # Maven build configuration
 │   ├── mvnw / mvnw.cmd              # Maven wrapper scripts
-│   ├── Dockerfile                   # Docker containerization
 │   ├── src/
 │   │   ├── main/java/org/example/worktable/
 │   │   │   ├── WorkTableApplication.java    # Main Spring Boot app
-│   │   │   ├── controller/                  # REST controllers
-│   │   │   ├── model/                       # Entity models (Tarefa, User)
-│   │   │   ├── repository/                  # Data access layer
-│   │   │   └── service/                     # Business logic
+│   │   │   └── controller/StatusController.java  # Health/status endpoints
 │   │   ├── main/resources/
 │   │   │   └── application.properties       # App configuration
 │   │   └── test/                            # Unit tests
-│   └── WorkTable/                         # Legacy module (archetype)
 │
 ├── frontend/
 │   ├── package.json                   # Node.js project config
@@ -115,10 +110,9 @@ WorkerTable/
 
 | Technology | Purpose |
 |---|---|
-| **Java** | Backend programming language |
-| **Spring Boot** | REST API framework |
+| **Java 21** | Backend programming language |
+| **Spring Boot 4** | REST API framework (Web MVC) |
 | **Maven** | Build and dependency management |
-| **Docker** | Containerization for deployment |
 
 ---
 
@@ -156,9 +150,9 @@ WorkerTable/
 ### Backend
 
 #### Prerequisites
-- **Java JDK 17+** installed
-- **Maven** for build and dependency management
-- **Docker** (optional, for containerized deployment)
+- **Java JDK 21+** installed
+- No database or external service required — the backend starts as a clean Spring Boot skeleton
+- Maven is not required globally: the Maven wrapper (`mvnw` / `mvnw.cmd`) is included
 
 #### Running the Backend
 
@@ -167,25 +161,35 @@ WorkerTable/
    cd backend
    ```
 
-2. **Build the project**:
+2. **Run the application**:
    ```bash
-   # Using Maven wrapper
-   ./mvnw clean install
+   # Windows
+   .\mvnw.cmd spring-boot:run
 
-   # Or using Maven directly
-   mvn clean install
-   ```
-
-3. **Run the application**:
-   ```bash
+   # macOS / Linux
    ./mvnw spring-boot:run
    ```
-   The backend API will be available at `http://localhost:8080`
-
-4. **Or run with Docker**:
+   The backend will be available at `http://localhost:8080`.
+   If port 8080 is already in use, pick another one:
    ```bash
-   docker build -t worktable-backend .
-   docker run -p 8080:8080 worktable-backend
+   # Windows
+   .\mvnw.cmd spring-boot:run "-Dspring-boot.run.arguments=--server.port=8090"
+
+   # macOS / Linux
+   ./mvnw spring-boot:run -Dspring-boot.run.arguments=--server.port=8090
+   ```
+
+3. **Check that it is up**:
+   - `GET http://localhost:8080/teste` → `Spring Boot funcionando!`
+   - `GET http://localhost:8080/api/status` → `{"aplicacao":"WorkTable","status":"UP"}`
+
+4. **Run the tests**:
+   ```bash
+   # Windows
+   .\mvnw.cmd test
+
+   # macOS / Linux
+   ./mvnw test
    ```
 
 ---
@@ -256,24 +260,14 @@ Typing animation for the welcome text on the left panel.
 ### Backend
 
 #### `WorkTableApplication.java` — Main Entry Point
-Spring Boot application main class that starts the REST API server.
+Spring Boot application main class. `.\mvnw.cmd spring-boot:run` (or `./mvnw spring-boot:run`) starts the embedded server on port 8080.
 
-#### `TestController.java` — REST Controller
-HTTP endpoint mappings for task and user operations.
+#### `StatusController.java` — Status Endpoints
+Minimal REST controller used to confirm the application is running:
+- `GET /teste` — plain-text health message
+- `GET /api/status` — JSON status payload
 
-#### Model Layer (`model/`)
-- **`Tarefa.java`** — Task entity with title, description, dates, and completion status
-- **`User.java`** — User entity with authentication fields
-
-#### Repository Layer (`repository/`)
-- **`TarefaRepo.java`** — Data access for tasks
-- **`UserRepo.java`** — Data access for users
-- **`TarefaUserRepo.java`** — Many-to-many relationship between tasks and users
-
-#### Service Layer (`service/`)
-- **`ServiceTarefa.java`** — Business logic for task CRUD operations
-- **`ServiceUser.java`** — Business logic for user management
-- **`ServiceTarefaUsers.java`** — Business logic for task-user assignments
+The previous model, repository, service, JDBC connection, and legacy `WorkTable/` archetype code were removed. The backend is now a clean starting point for building the REST API.
 
 ---
 
@@ -292,6 +286,7 @@ The frontend uses modern web APIs and requires a browser that supports:
 ## Future Improvements
 
 - [ ] Backend integration for user authentication
+- [ ] Rebuild the REST API (task and user endpoints) on top of the new Spring Boot skeleton
 - [ ] Persistent data storage (localStorage or database)
 - [ ] Task drag-and-drop between boxes
 - [ ] Participant assignment system (UI exists, logic pending)

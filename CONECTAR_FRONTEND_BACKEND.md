@@ -1,5 +1,9 @@
 # Conectar o frontend ao backend (Spring Boot) no IntelliJ
 
+> **⚠️ Guia histórico — backend removido.**
+> O backend Java antigo (controllers, models, repositories, services, JDBC/MySQL e a cópia legada `backend/WorkTable/`) foi excluído. Hoje o backend é apenas um esqueleto Spring Boot com `GET /teste` e `GET /api/status`.
+> Este documento descreve a implementação antiga e serve como referência para reconstruir a API; os caminhos de arquivos citados abaixo **não existem mais**. Para subir o esqueleto atual, veja a seção **Backend** do `README.md`.
+
 Guia passo a passo para ligar o frontend vanilla-JS ao backend Java/Spring Boot, usando como exemplo o fluxo **criar tarefa**.
 
 > **Situação atual do projeto**
