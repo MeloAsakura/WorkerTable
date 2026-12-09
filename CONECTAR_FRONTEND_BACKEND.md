@@ -179,7 +179,7 @@ public class TarefaController {
         this.service = service;
     }
 
-    // DTO de entrada: evita desserializar direto o model Tarefa
+    // DTO de entrada: evita desserializar direto o model Task
     public record CriarTarefaRequest(String nome, String notes) {
     }
 
@@ -216,9 +216,9 @@ public class TarefaController {
 }
 ```
 
-### Por que usar DTOs em vez de receber `Tarefa` direto?
+### Por que usar DTOs em vez de receber `Task` direto?
 
-O model `Tarefa` atual:
+O model `Task` atual:
 
 - tem construtor privado e só é criado pelo builder;
 - não tem setters para `notes`, `date` nem `concluido`;
@@ -535,7 +535,7 @@ Depois do `POST`, a evolução natural é:
 7. **Configuração** — mover URL do banco/usuário/senha de `ConnectionFactory` para `application.properties`/variáveis de ambiente.
 8. **Robustez** — trocar `e.printStackTrace()` por um logger e adicionar um `@RestControllerAdvice` global para erros.
 
-Observação sobre o model `Tarefa`: o builder define `date` e `concluido` em memória, mas o `INSERT` atual grava só `NOME` e `NOTES`. Quando quiser persistir data/conclusão, altere o SQL e o schema juntos.
+Observação sobre o model `Task`: o builder define `date` e `concluido` em memória, mas o `INSERT` atual grava só `NOME` e `NOTES`. Quando quiser persistir data/conclusão, altere o SQL e o schema juntos.
 
 ---
 
