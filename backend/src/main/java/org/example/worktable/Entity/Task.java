@@ -5,6 +5,8 @@ import org.example.worktable.enums.Completed;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 public class Task {
@@ -21,6 +23,12 @@ public class Task {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "box_id")
     private Box box;
+
+    @ManyToMany
+    @JoinTable(
+            name="TAREFA_PARTICIPANTE"
+    )
+    private List<User> participantes = new ArrayList<>();
 
     protected Task(){}
     public Task(String nome){
