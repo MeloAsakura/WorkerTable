@@ -3,6 +3,7 @@ package org.example.worktable.Entity;
 import jakarta.persistence.*;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 @Entity
@@ -12,18 +13,39 @@ public class Box {
     private Long id;
 
     private String name;
-    private List<Task> taskList;
 
-    @ManyToOne
+    @ManyToOne(fetch=FetchType.LAZY)
     @JoinColumn(name="user_id")
     private User user;
 
-    @OneToMany(mappedBy = "box")
-    private List<Task>task=new ArrayList<>();
+    @OneToMany(mappedBy = "box", cascade= CascadeType.ALL,orphanRemoval = true)
+    private List<Task>tasks=new ArrayList<>();
 
+    protected Box(){}
 
-
+    public Long getId(){
+        return id;
+    }
     public String getNameBox(){
-        return this.name;
+        return name;
+    }
+    public User getUser(){
+        return user;
+    }
+    public List<Task> getTask(){
+        return Collections.unmodifiableList(tasks);
+    }
+
+    public void addTask(Task task){
+        tasks.add(task);
+        task.setBox(this);
+    }
+    public void removeTask(Task task){
+        tasks.remove(task);
+        task.setBox(null);
+    }
+
+    public void setUser(User user){
+        this.user=user;
     }
 }

@@ -10,16 +10,28 @@ import java.time.LocalTime;
 public class Task {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id_task;
-    private String name_task;
-    private String descricao_task;
+    private Long id;
+    private String nameTask;
+    private String descricaoTask;
     private LocalTime hour;
 
     @Enumerated(EnumType.STRING)
-    private Completed completed;
+    private Completed completed = Completed.PENDING;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "box_id")
     private Box box;
 
+    protected Task(){}
+    public Task(String nome){
+        this.nameTask=nome;
+    }
+
+    public Long getId(){ return id;}
+    public String getNameTask(){ return nameTask;}
+    public String getDescricao(){ return descricaoTask;}
+    public void complete(){
+        completed=Completed.FINISHED;
+    }
+    public void setBox(Box box){ this.box=box; }
 }
