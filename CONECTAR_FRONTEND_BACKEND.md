@@ -58,10 +58,10 @@ CREATE DATABASE IF NOT EXISTS tarefa_db
 USE tarefa_db;
 
 CREATE TABLE IF NOT EXISTS TAREFAS (
-  ID    BIGINT       NOT NULL AUTO_INCREMENT,
+  box_id    BIGINT       NOT NULL AUTO_INCREMENT,
   NOME  VARCHAR(255) NOT NULL,
   NOTES TEXT         NULL,
-  PRIMARY KEY (ID)
+  PRIMARY KEY (box_id)
 );
 ```
 
@@ -431,7 +431,7 @@ async function criarTarefaPersistida(titulo, lista, notes = '') {
     try {
         const tarefaSalva = await criarTarefaNoBackend(titulo, notes);
 
-        // Guarda o ID do banco para futuras ações (editar, concluir, excluir)
+        // Guarda o box_id do banco para futuras ações (editar, concluir, excluir)
         li.dataset.tarefaId = String(tarefaSalva.id);
 
         return tarefaSalva;
@@ -515,7 +515,7 @@ python -m http.server 8000
 6. Confirme no banco:
 
 ```sql
-SELECT * FROM TAREFAS ORDER BY ID DESC;
+SELECT * FROM TAREFAS ORDER BY box_id DESC;
 ```
 
 7. Recarregue a página: a tarefa ainda **não** volta, porque ainda não existe um `GET`. Isso é o próximo passo.

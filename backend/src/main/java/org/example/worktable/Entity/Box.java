@@ -10,12 +10,12 @@ import java.util.List;
 public class Box {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Long boxId;
 
     private String name;
 
     @ManyToOne(fetch=FetchType.LAZY)
-    @JoinColumn(name="user_id")
+    @JoinColumn(name="user_id",nullable = false)
     private User user;
 
     @OneToMany(mappedBy = "box", cascade= CascadeType.ALL,orphanRemoval = true)
@@ -24,7 +24,7 @@ public class Box {
     protected Box(){}
 
     public Long getId(){
-        return id;
+        return boxId;
     }
     public String getNameBox(){
         return name;

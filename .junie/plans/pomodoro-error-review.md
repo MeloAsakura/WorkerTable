@@ -41,7 +41,7 @@ alertaVisual.style.height = `${diametro}px`
 const tarefa = document.getElementById('caixaDeTarefas')
 ```
 
-**Problema:** O ID `caixaDeTarefas` pode não existir no HTML. Se `tarefa` for `null`, a linha 428 vai causar `TypeError` ao acessar `clientWidth`.
+**Problema:** O box_id `caixaDeTarefas` pode não existir no HTML. Se `tarefa` for `null`, a linha 428 vai causar `TypeError` ao acessar `clientWidth`.
 
 **Correção sugerida:** Verificar se o elemento existe antes de usar:
 ```js

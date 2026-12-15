@@ -83,7 +83,7 @@ WorkerTable/
 
 ### Notes
 - **Free-form note blocks** — double-click the top edge of a box to create a notes area
-- **Persistent note content** tied to each box's ID
+- **Persistent note content** tied to each box's box_id
 
 ### Authentication UI
 - **Login dialog** with email and password fields
