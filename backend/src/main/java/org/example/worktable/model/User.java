@@ -1,4 +1,4 @@
-package org.example.worktable.Entity;
+package org.example.worktable.model;
 
 import jakarta.persistence.*;
 
@@ -6,7 +6,6 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 @Entity
 public class User {
@@ -49,9 +48,7 @@ public class User {
         box.setUser(null);
     }
 
-    public Set<String> getTaskParticipadas(){
-        return taskParticipadas.stream()
-                .map(Task::getNameTask)
-                .collect(Collectors.toSet());
+    public Set<Task> getTaskParticipadas(){
+        return taskParticipadas;
     }
 }

@@ -1,4 +1,4 @@
-package org.example.worktable.Entity;
+package org.example.worktable.model;
 
 import jakarta.persistence.*;
 

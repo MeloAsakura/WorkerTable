@@ -1,13 +1,11 @@
-package org.example.worktable.Entity;
+package org.example.worktable.model;
 
 import jakarta.persistence.*;
 import org.example.worktable.enums.Completed;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 
 @Entity
@@ -59,4 +57,5 @@ public class Task {
         participantes.remove(user);
         user.getTaskParticipadas().remove(this);
     }
+
 }
