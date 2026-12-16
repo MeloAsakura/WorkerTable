@@ -1,7 +1,7 @@
-package org.example.worktable.model;
+package worktable.model;
 
 import jakarta.persistence.*;
-import org.example.worktable.enums.Completed;
+import worktable.enums.Completed;
 
 import java.time.LocalDate;
 import java.time.LocalTime;

@@ -1,4 +1,4 @@
-package org.example.worktable.controller;
+package worktable.controller;
 
 import java.util.Map;
 

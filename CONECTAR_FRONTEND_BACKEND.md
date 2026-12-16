@@ -8,7 +8,7 @@ Guia passo a passo para ligar o frontend vanilla-JS ao backend Java/Spring Boot,
 
 > **Situação atual do projeto**
 >
-> - O backend só expõe `GET /teste` (`backend/src/main/java/org/example/worktable/controller/TestController.java`).
+> - O backend só expõe `GET /teste` (`backend/src/main/java/worktable`).
 > - O frontend não faz nenhum `fetch`: as tarefas existem apenas na tela e somem ao recarregar.
 > - Não há configuração de CORS. O frontend roda em `http://localhost:8000` e o backend em `http://localhost:8080`.
 > - O banco é acessado por JDBC puro (`ConnectionFactory`), não por JPA.
