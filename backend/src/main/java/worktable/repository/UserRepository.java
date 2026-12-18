@@ -12,6 +12,8 @@ public interface UserRepository extends JpaRepository<User,Long> {
     //SELECT * FROM USERS WHERE='?'
     Optional<User> findByEmail(String email);
 
+    Optional<User>findByUserId(long id);
+
     List<User> findByTaskParticipadas_TaskId(long taskId);
 
 }

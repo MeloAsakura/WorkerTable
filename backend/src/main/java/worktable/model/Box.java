@@ -23,6 +23,10 @@ public class Box {
 
     protected Box(){}
 
+    public Box(String name) {
+        this.name = name;
+    }
+
     public Long getId(){
         return boxId;
     }
