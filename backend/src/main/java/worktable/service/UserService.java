@@ -9,18 +9,18 @@ import worktable.repository.UserRepository;
 
 @Service
 public class UserService {
+//
+//    private UserRepository userRepository;
+//    private BoxRepository boxRepository;
 
-    private UserRepository userRepository;
-    private BoxRepository boxRepository
+//    public UserService(UserRepository userRepository){
+//        this.userRepository=userRepository;
+//    }
 
-    public UserService(UserRepository userRepository){
-        this.userRepository=userRepository;
-    }
-
-    @Transactional
-    public Box criarBox(User user, Box box){
-        User user =
-
-        userRepository.save(box)
-    }
+//    @Transactional
+//    public Box criarBox(User user, Box box){
+//        User user =
+//
+//        userRepository.save(box)
+//    }
 }

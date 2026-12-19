@@ -1,8 +1,7 @@
-package worktable.dto.requestTarefaDTO;
+package worktable.dto.task.requestTarefaDTO;
 
 import jakarta.validation.constraints.NotBlank;
 
 public record CriarTarefaRequestDTO(
-        @NotBlank String nomeTask
-) {
-}
+        @NotBlank String nomeTarefa
+) {}

@@ -6,5 +6,4 @@ import jakarta.validation.constraints.NotNull;
 public record CriarBoxRequestDTO(
         @NotBlank String nomeBox,
         @NotNull Long userId
-) {
-}
+) {}

@@ -24,12 +24,12 @@ public class User {
     @ManyToMany(mappedBy = "participantes")
     private Set<Task> taskParticipadas = new HashSet<>();
 
-    public User (String firstName, String email,String password){
-        this.firstName=firstName;
-        this.email=email;
-        this.password=password;
+    public User(String firstName, String lastName, String email, String password) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.email = email;
+        this.password = password;
     }
-
     protected User(){}
 
     public String getFirstName(){
@@ -38,6 +38,8 @@ public class User {
     public void setLastName(String lastname){
         this.lastName= lastname;
     }
+    public Long getId(){return userId;}
+    public String getEmail(){ return this.email;}
 
     public void createBox(Box box){
        boxes.add(box);
