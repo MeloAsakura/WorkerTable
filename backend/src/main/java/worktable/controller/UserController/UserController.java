@@ -4,6 +4,7 @@ package worktable.controller.UserController;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import worktable.dto.user.requestUser.CriarUsuarioDTO;
 import worktable.dto.user.responseUserDTO.responseUserDTO;
 import worktable.service.UserService;
@@ -26,8 +27,12 @@ public class UserController {
 
         responseUserDTO userDto = userService.criarUser(dto);
 
-        URI location=URI.create("/users"+userDto.userId());
-        return ResponseEntity.created(location).body(userDto);
+        URI uri = ServletUriComponentsBuilder.fromCurrentRequest()
+                .path("/{id}")
+                .buildAndExpand(userDto.userId())
+                .toUri();
+        return ResponseEntity.created(uri).body(userDto);
     }
+
 
 }

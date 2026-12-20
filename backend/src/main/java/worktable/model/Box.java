@@ -36,6 +36,9 @@ public class Box {
     public User getUser(){
         return user;
     }
+    public void setName(String novoNome){
+        this.name=novoNome;
+    }
     public List<Task> getTask(){
         return Collections.unmodifiableList(tasks);
     }
