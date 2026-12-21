@@ -6,7 +6,7 @@ import worktable.dto.task.requestTarefaDTO.responseTaskDTO.TarefaResponseDTO;
 import worktable.model.Task;
 
 @Component
-public class TarefaMapper {
+public class TaskMapper {
 
     //Transforma o dto recebido pelo front em entidade task
     public Task toEntity(CriarTarefaRequestDTO dto){
@@ -14,6 +14,8 @@ public class TarefaMapper {
     }
 
     public TarefaResponseDTO toResponse(Task task){
-        return new TarefaResponseDTO(task.getNameTask(), task.getId());
+        return new
+                TarefaResponseDTO(task.getNameTask(),
+                task.getId(),task.getDescricao(),task.getStatus());
     }
 }

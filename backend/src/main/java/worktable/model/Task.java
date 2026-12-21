@@ -44,6 +44,7 @@ public class Task {
     public Long getId(){ return taskId;}
     public String getNameTask(){ return nameTask;}
     public String getDescricao(){ return descricaoTask;}
+    public Completed getStatus(){ return completed;}
     public void complete(){
         completed=Completed.FINISHED;
     }

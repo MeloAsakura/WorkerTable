@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 import worktable.dto.box.requestBox.AlterarNomeDto;
 import worktable.dto.box.requestBox.CriarBoxRequestDTO;
 import worktable.dto.box.requestBox.responseBoxDTO.responseBoxDTO;
+import worktable.mapper.BoxMapper;
 import worktable.model.Box;
 import worktable.model.User;
 import worktable.repository.BoxRepository;
@@ -16,9 +17,11 @@ public class BoxService {
 
        private final BoxRepository boxRepository;
        private final UserRepository userRepository;
-       public BoxService(BoxRepository boxRepository,UserRepository userRepository){
+       private final BoxMapper boxMapper;
+       public BoxService(BoxRepository boxRepository,UserRepository userRepository,BoxMapper boxMapper) {
            this.boxRepository=boxRepository;
            this.userRepository=userRepository;
+           this.boxMapper=boxMapper;
        }
 
        @Transactional
@@ -26,11 +29,11 @@ public class BoxService {
            User user = userRepository.findByUserId(dto.userId())
                    .orElseThrow(()->new EntityNotFoundException("Usuario nao encontrado"));
 
-           Box box = new Box(dto.nomeBox());
+           Box box = boxMapper.toEntity(dto,user);
            box.setUser(user);
 
           Box saveBox= boxRepository.save(box);
-          return new responseBoxDTO(saveBox.getId(), saveBox.getNameBox());
+          return boxMapper.toResponse(saveBox);
        }
 
        @Transactional
@@ -40,7 +43,7 @@ public class BoxService {
 
             box.setName(dto.novoNome());
 
-            return new responseBoxDTO(box.getId(),box.getNameBox());
+            return boxMapper.toResponse(box);
        }
 
 }
