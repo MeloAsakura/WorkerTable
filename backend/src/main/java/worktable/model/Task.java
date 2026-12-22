@@ -5,9 +5,7 @@ import worktable.enums.Completed;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.util.HashSet;
-import java.util.Optional;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Entity
@@ -37,6 +35,8 @@ public class Task {
     )
     private Set<User> participantes = new HashSet<>();
 
+    @OneToMany(mappedBy = "task", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Guest> guests = new ArrayList<>();
 
     protected Task(){}
     public Task(String nome){
@@ -63,6 +63,15 @@ public class Task {
     public void removeParticipante(User user){
         participantes.remove(user);
         user.getTaskParticipadas().remove(this);
+    }
+
+    public void addGuest(String email,String nome){
+       Guest guest=new Guest(email,nome,this);
+       this.guests.add(guest);
+    }
+    public void removeGuest(Guest guest){
+        guests.remove(guest);
+        guest.setTask(null);
     }
 
     public Optional<User> getParticipante(String email){
