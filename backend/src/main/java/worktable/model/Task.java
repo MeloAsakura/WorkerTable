@@ -6,7 +6,9 @@ import worktable.enums.Completed;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.HashSet;
+import java.util.Optional;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 @Entity
 public class Task {
@@ -49,6 +51,10 @@ public class Task {
         completed=Completed.FINISHED;
     }
     public void setBox(Box box){ this.box=box; }
+    public void setDescricaoTask(String descricao){
+       this.descricaoTask=descricao;
+    }
+
 
     public void addParticipante(User user){
         participantes.add(user);
@@ -59,4 +65,15 @@ public class Task {
         user.getTaskParticipadas().remove(this);
     }
 
+    public Optional<User> getParticipante(String email){
+      return  participantes.stream()
+                .filter(e->e.getEmail().equalsIgnoreCase(email))
+                .findFirst();
+    }
+
+    public void setNomeTask(String nomeTask) {
+        this.nameTask = nomeTask;
+    }
+    public void setHour(LocalTime time){this.hora=time;}
+    public LocalTime getHora(){ return hora;}
 }

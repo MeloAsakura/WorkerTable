@@ -3,7 +3,7 @@ package worktable.service;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
-import worktable.dto.box.requestBox.AlterarNomeDto;
+import worktable.dto.box.requestBox.AtualizarBoxResquestDto;
 import worktable.dto.box.requestBox.CriarBoxRequestDTO;
 import worktable.dto.box.requestBox.responseBoxDTO.responseBoxDTO;
 import worktable.mapper.BoxMapper;
@@ -37,13 +37,22 @@ public class BoxService {
        }
 
        @Transactional
-       public responseBoxDTO alterarNomeBox(AlterarNomeDto dto){
+       public responseBoxDTO alterarNomeBox(AtualizarBoxResquestDto dto){
             Box box= boxRepository.findByBoxIdAndUser_UserId(dto.boxId(),dto.userId())
                     .orElseThrow(() -> new EntityNotFoundException("Box nao encontrado"));
 
-            box.setName(dto.novoNome());
-
+            if(dto.novoNome()!= null && !dto.novoNome().isBlank()) {
+                box.setName(dto.novoNome());
+            }
             return boxMapper.toResponse(box);
+       }
+
+       @Transactional
+    public void deleteBox(Long boxId,Long userId){
+          Box box = boxRepository.findByBoxIdAndUser_UserId(boxId,userId)
+                  .orElseThrow(() -> new EntityNotFoundException("Box nao encontrado"));
+
+          boxRepository.delete(box);
        }
 
 }

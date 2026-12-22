@@ -10,12 +10,13 @@ public class TaskMapper {
 
     //Transforma o dto recebido pelo front em entidade task
     public Task toEntity(CriarTarefaRequestDTO dto){
+
         return new Task(dto.nomeTarefa());
     }
 
     public TarefaResponseDTO toResponse(Task task){
         return new
                 TarefaResponseDTO(task.getNameTask(),
-                task.getId(),task.getDescricao(),task.getStatus());
+                task.getId(),task.getDescricao(),task.getStatus(),task.getHora());
     }
 }
