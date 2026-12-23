@@ -1,5 +1,4 @@
 package worktable.repository;
-import java.lang.ScopedValue;
 import java.util.Optional;
 
 import jakarta.validation.constraints.NotNull;

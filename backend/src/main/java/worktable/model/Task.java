@@ -35,8 +35,8 @@ public class Task {
     )
     private Set<User> participantes = new HashSet<>();
 
-    @OneToMany(mappedBy = "task", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Guest> guests = new ArrayList<>();
+    @ManyToMany(mappedBy = "taskGuest", cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+    private Set<Guest> guests = new HashSet<>();
 
     protected Task(){}
     public Task(String nome){
@@ -70,8 +70,10 @@ public class Task {
        this.guests.add(guest);
     }
     public void removeGuest(Guest guest){
-        guests.remove(guest);
-        guest.setTask(null);
+        if(guest!=null){
+            this.guests.remove(guest);
+            guest.removeTask(this);
+        }
     }
 
     public Optional<User> getParticipante(String email){

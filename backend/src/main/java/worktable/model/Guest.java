@@ -3,6 +3,7 @@ package worktable.model;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 
+import java.util.HashSet;
 import java.util.Set;
 
 @Entity
@@ -15,18 +16,33 @@ public class Guest {
     @Email
     private String emailGuest;
 
-    @ManyToMany(optional = false)
-    @JoinColumn(name="task_id",nullable = false)
-    private Set<Task> taskGuest;
+    @ManyToMany
+    @JoinTable(
+            name = "task_guest",
+            joinColumns = @JoinColumn(name = "guest_id"),
+            inverseJoinColumns = @JoinColumn(name = "task_id")
+    )
+    private Set<Task> taskGuest = new HashSet<>();
 
+    protected Guest() {
+    }
 
     public Guest(String emailGuest, String nameGuest, Task task) {
         this.emailGuest = emailGuest;
         this.nameGuest = nameGuest;
-        this.task = task;
+        this.taskGuest.add(task);
     }
 
-    public void setTask(Task task) {
-        this.task = task;
+
+    public void addTask(Task task) {
+        if (task != null) {
+            taskGuest.add(task);
+        }
+    }
+
+    public void removeTask(Task task) {
+        if (task != null) {
+            this.taskGuest.remove(task);
+        }
     }
 }
