@@ -3,8 +3,11 @@ package worktable.model;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 @Entity
 public class Guest {
@@ -33,6 +36,12 @@ public class Guest {
         this.taskGuest.add(task);
     }
 
+    public String getNameGuest() {
+        return nameGuest;
+    }
+    public String getEmailGuest() {
+        return emailGuest;
+    }
 
     public void addTask(Task task) {
         if (task != null) {
@@ -45,4 +54,15 @@ public class Guest {
             this.taskGuest.remove(task);
         }
     }
+
+    public Set<Task> getTaskGuest(Long idGuest) {
+       if(idGuest==null) throw new NullPointerException("Id nao pode ser nulo");
+
+       Set<Task> taskByGuest=    this.taskGuest.stream().filter(task -> task.getId()
+                   .equals(idGuest)).collect(Collectors.toSet());
+       if(taskByGuest.isEmpty()) throw new NullPointerException("Convidado sem tarefas");
+
+       return taskByGuest;
+    }
+
 }
